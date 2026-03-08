@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>TourVista — Admin Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#1c1917 0%,#292524 50%,#1c1917 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;}
+    .card{background:#fff;border-radius:20px;padding:2.5rem;width:100%;max-width:400px;box-shadow:0 25px 60px rgba(0,0,0,.4);}
+    .logo{text-align:center;margin-bottom:2rem;}
+    .logo-icon{font-size:2.5rem;margin-bottom:.5rem;}
+    .logo-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:#e8700a;}
+    .logo-sub{font-size:.78rem;color:#78716c;margin-top:.2rem;}
+    h2{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#1c1917;margin-bottom:.3rem;}
+    p{font-size:.8rem;color:#78716c;margin-bottom:1.6rem;}
+    label{display:block;font-size:.75rem;font-weight:600;color:#44403c;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem;}
+    input{width:100%;border:1.5px solid #e7e5e4;border-radius:8px;padding:.7rem .9rem;font-size:.9rem;color:#1c1917;outline:none;transition:.2s;font-family:'DM Sans',sans-serif;}
+    input:focus{border-color:#e8700a;box-shadow:0 0 0 3px rgba(232,112,10,.12);}
+    .ff{margin-bottom:1.1rem;}
+    .btn{width:100%;background:linear-gradient(135deg,#e8700a,#b45309);color:#fff;border:none;border-radius:10px;padding:.85rem;font-size:.9rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;margin-top:.5rem;}
+    .btn:hover{opacity:.9;transform:translateY(-1px);}
+    .error{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:.7rem .9rem;color:#991b1b;font-size:.8rem;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+    .hint{background:#fafaf8;border:1px solid #e7e5e4;border-radius:8px;padding:.65rem .9rem;margin-top:1.2rem;font-size:.76rem;color:#78716c;text-align:center;}
+    .hint strong{color:#e8700a;}
+    a.back{display:block;text-align:center;margin-top:1rem;font-size:.78rem;color:#78716c;text-decoration:none;}
+    a.back:hover{color:#e8700a;}
+    .divider{display:flex;align-items:center;gap:.7rem;margin:1.2rem 0;color:#d6d3d1;font-size:.75rem;}
+    .divider:before,.divider:after{content:'';flex:1;height:1px;background:#e7e5e4;}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <div class="logo-icon">🧭</div>
+    <div class="logo-name">TourVista</div>
+    <div class="logo-sub">Admin Control Panel</div>
+  </div>
+  <h2>Welcome Back</h2>
+  <p>Sign in to manage bookings, destinations and more.</p>
+
+  {% if error %}
+  <div class="error">⚠ {{ error }}</div>
+  {% endif %}
+
+  <form method="POST">
+    <div class="ff">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="admin" autocomplete="username" required/>
+    </div>
+    <div class="ff">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="••••••••••" autocomplete="current-password" required/>
+    </div>
+    <button type="submit" class="btn">🔐 Sign In to Admin Panel</button>
+  </form>
+
+  <div class="hint">Default credentials: <strong>admin</strong> / <strong>tourvista123</strong></div>
+  <a href="/" class="back">← Back to TourVista</a>
+</div>
+</body>
+</html>

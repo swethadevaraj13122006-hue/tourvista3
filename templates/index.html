@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>TourVista — Discover the World</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>"/>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="nav">
+  <div class="container nav-wrap">
+    <a href="#" class="logo">
+      <div class="logo-mark">🧭</div>
+      <div>
+        <div class="logo-name">TourVista</div>
+        <div class="logo-tag" data-lang="tagline">Discover the World</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#destinations" data-lang="nav_dest">Destinations</a>
+      <a href="#hotels" data-lang="nav_hotels">Hotels</a>
+      <a href="#guides" data-lang="nav_guides">Guides</a>
+      <a href="#packages" data-lang="nav_packages">Packages</a>
+      <a href="#map-section">🗺 Map</a>
+      <a href="#emergency">🚨 Emergency</a>
+      <a href="#reviews" data-lang="nav_reviews">Reviews</a>
+      <a href="#bookings" data-lang="nav_bookings">My Bookings</a>
+    </div>
+    <div class="nav-right">
+      <!-- Language Selector -->
+      <div class="lang-sel">
+        🌐
+        <select id="lang-select" onchange="changeLang(this.value)">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="ja">日本語</option>
+          <option value="ar">العربية</option>
+          <option value="es">Español</option>
+        </select>
+      </div>
+      <button class="btn btn-saffron btn-sm" onclick="openBook('Trip','','','',0)" data-lang="book_now">Book Now</button>
+      <a href="/admin/login" class="btn btn-ghost btn-sm" style="font-size:.72rem;padding:.35rem .7rem;border-color:rgba(255,255,255,.3);color:var(--ink3);" title="Admin Panel">🔐 Admin</a>
+      <button id="hbg" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mob" style="display:none;position:fixed;inset:0;z-index:999;background:#fff;padding:5.5rem 1.5rem 2rem;flex-direction:column;gap:.6rem;overflow-y:auto;">
+  <a href="#destinations" style="padding:.65rem .5rem;border-bottom:1px solid var(--bdr);color:var(--ink);font-weight:500;" onclick="closeMenu()" data-lang="nav_dest">Destinations</a>
+  <a href="#hotels" style="padding:.65rem .5rem;border-bottom:1px solid var(--bdr);color:var(--ink);font-weight:500;" onclick="closeMenu()" data-lang="nav_hotels">Hotels</a>
+  <a href="#guides" style="padding:.65rem .5rem;border-bottom:1px solid var(--bdr);color:var(--ink);font-weight:500;" onclick="closeMenu()" data-lang="nav_guides">Guides</a>
+  <a href="#packages" style="padding:.65rem .5rem;border-bottom:1px solid var(--bdr);color:var(--ink);font-weight:500;" onclick="closeMenu()" data-lang="nav_packages">Packages</a>
+  <a href="#reviews" style="padding:.65rem .5rem;border-bottom:1px solid var(--bdr);color:var(--ink);font-weight:500;" onclick="closeMenu()" data-lang="nav_reviews">Reviews</a>
+  <a href="#bookings" style="padding:.65rem .5rem;border-bottom:1px solid var(--bdr);color:var(--ink);font-weight:500;" onclick="closeMenu()" data-lang="nav_bookings">My Bookings</a>
+  <button class="btn btn-saffron" style="margin-top:.5rem;" onclick="openBook('Trip','','','',0);closeMenu()" data-lang="book_now">Book Now</button>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200" alt="Travel"/>
+  </div>
+  <div class="hero-glow"></div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="hero-con">
+      <div class="hero-kicker">🧭 &nbsp; India's #1 Travel Guide &nbsp;·&nbsp; 15+ Destinations</div>
+      <h1 class="hero-title">
+        <span data-lang="hero_line1">Discover</span>
+        <span class="accent" data-lang="hero_line2"> Extraordinary</span><br>
+        <span data-lang="hero_line3">Places Around the World</span>
+      </h1>
+      <p class="hero-sub" data-lang="hero_sub">Expert-curated travel experiences with certified local guides, handpicked hotels and unforgettable trip packages — all priced in Indian Rupees.</p>
+      <div class="hero-actions">
+        <button class="btn btn-saffron" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})" data-lang="explore_dest">✦ Explore Destinations</button>
+        <button class="btn btn-ghost" onclick="openBook('Trip','','','',0)" data-lang="plan_trip">↗ Plan My Trip</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-n">15+</div><div class="hstat-l" data-lang="stat_dest">Destinations</div></div>
+        <div><div class="hstat-n">50+</div><div class="hstat-l" data-lang="stat_guides">Expert Guides</div></div>
+        <div><div class="hstat-n">12K+</div><div class="hstat-l" data-lang="stat_travellers">Happy Travellers</div></div>
+        <div><div class="hstat-n">98%</div><div class="hstat-l" data-lang="stat_satisfaction">Satisfaction Rate</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>scroll</span><div class="scroll-dot"></div></div>
+</section>
+
+<!-- ═══ SEARCH ═══ -->
+<section style="background:var(--snow);padding:0 0 3.5rem;">
+  <div class="container" style="padding-top:0;">
+    <div class="search-bar">
+      <div class="stabs">
+        <button class="stab act" onclick="stab(this)">🌍 <span data-lang="tab_dest">Destination</span></button>
+        <button class="stab" onclick="stab(this)">🏨 <span data-lang="tab_hotel">Hotel</span></button>
+        <button class="stab" onclick="stab(this)">👤 <span data-lang="tab_guide">Guide</span></button>
+        <button class="stab" onclick="stab(this)">🎒 <span data-lang="tab_package">Package</span></button>
+      </div>
+      <div class="sfields">
+        <div class="sfield"><label data-lang="search_where">Where to?</label><input type="text" id="s-q" placeholder="Paris, Kerala, Maldives…" oninput="doSearch()"/></div>
+        <div class="sfield"><label data-lang="search_checkin">Check In</label><input type="date" id="s-in"/></div>
+        <div class="sfield"><label data-lang="search_checkout">Check Out</label><input type="date" id="s-out"/></div>
+        <div class="sfield"><label data-lang="search_guests">Guests</label>
+          <select id="s-guests">
+            <option>1 Guest</option><option selected>2 Guests</option>
+            <option>3 Guests</option><option>4 Guests</option><option>5+ Guests</option>
+          </select>
+        </div>
+        <div class="sfield"><label>&nbsp;</label><button class="btn btn-saffron" onclick="doSearch()">🔍 <span data-lang="search_btn">Search</span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST STRIP ═══ -->
+<section class="section alt" style="padding:55px 0;">
+  <div class="container">
+    <div class="trust">
+      <div class="trust-item"><div class="trust-ic saffron">🛡️</div><div><div class="trust-t" data-lang="trust1_t">Safe &amp; Verified</div><p class="trust-d" data-lang="trust1_d">Every guide &amp; hotel personally vetted by our India-based travel experts.</p></div></div>
+      <div class="trust-item"><div class="trust-ic teal">💳</div><div><div class="trust-t" data-lang="trust2_t">Pay in Indian Rupees</div><p class="trust-d" data-lang="trust2_d">All prices in ₹ INR. Pay via UPI, Net Banking, Cards or Cash.</p></div></div>
+      <div class="trust-item"><div class="trust-ic gold">🎧</div><div><div class="trust-t" data-lang="trust3_t">24/7 Support</div><p class="trust-d" data-lang="trust3_d">Hindi &amp; English support team available around the clock.</p></div></div>
+      <div class="trust-item"><div class="trust-ic ruby">🔄</div><div><div class="trust-t" data-lang="trust4_t">Free Cancellation</div><p class="trust-d" data-lang="trust4_d">Cancel up to 48 hours before departure for a full refund.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DESTINATIONS ═══ -->
+<section id="destinations" class="section">
+  <div class="container">
+    <span class="eyebrow" data-lang="dest_eyebrow">Explore the Globe</span>
+    <div class="sec-hd">
+      <div><h2 class="heading" data-lang="dest_heading">Top Destinations</h2><p class="subhead" data-lang="dest_subhead">Handpicked locations with expert local guides and prices in Indian Rupees.</p></div>
+      <div class="filters">
+        <button class="filt act" onclick="fdest(this,'all')" data-lang="filt_all">All</button>
+        <button class="filt" onclick="fdest(this,'Heritage')">🏛 <span data-lang="filt_heritage">Heritage</span></button>
+        <button class="filt" onclick="fdest(this,'Beach')">🏖 <span data-lang="filt_beach">Beach</span></button>
+        <button class="filt" onclick="fdest(this,'Nature')">🌿 <span data-lang="filt_nature">Nature</span></button>
+        <button class="filt" onclick="fdest(this,'Culture')">🎎 <span data-lang="filt_culture">Culture</span></button>
+        <button class="filt" onclick="fdest(this,'Adventure')">🧗 <span data-lang="filt_adventure">Adventure</span></button>
+        <button class="filt" onclick="fdest(this,'City')">🏙 <span data-lang="filt_city">City</span></button>
+      </div>
+    </div>
+    <div class="g3" id="dest-grid">
+      {% for d in destinations %}
+      <div class="dc" data-cat="{{ d.category }}" data-nm="{{ d.name|lower }}">
+        <div class="dc-img">
+          <img src="{{ d.image_url }}" alt="{{ d.name }}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800&q=80'"/>
+          <span class="badge badge-{% if d.category in ['Heritage','Culture'] %}gold{% elif d.category=='Beach' %}teal{% elif d.category=='Adventure' %}ruby{% elif d.category=='Nature' %}teal{% else %}saffron{% endif %}" style="position:absolute;top:.85rem;left:.85rem;">{{ d.category }}</span>
+          <div class="dc-rt">⭐ {{ d.rating }}</div>
+        </div>
+        <div class="dc-body">
+          <div class="dc-meta">
+            <span class="dc-cty">📍 {{ d.country }}</span>
+            <span style="font-size:.72rem;color:var(--teal);font-weight:600;">{{ d.language.split(',')[0] }}</span>
+          </div>
+          <h3 class="dc-name">{{ d.name }}</h3>
+          <p class="dc-desc">{{ d.description }}</p>
+          <div class="pills">{% for h in d.highlights.split('|')[:3] %}<span class="pill">{{ h }}</span>{% endfor %}</div>
+          <div style="font-size:.73rem;color:var(--ink3);margin-bottom:.75rem;">🗓 Best time: <strong>{{ d.best_time }}</strong></div>
+          <div class="dc-ft">
+            <div>
+              <div class="dc-pr">₹{{ '{:,.0f}'.format(d.price_inr) }} <small>/ person</small></div>
+              <div class="dc-dur">🕐 {{ d.duration }}</div>
+            </div>
+            <div style="display:flex;gap:.4rem;">
+              <button class="btn btn-outline btn-sm" onclick="viewDest({{ d.id }})">Details</button>
+              <button class="btn btn-saffron btn-sm" onclick="openBook('Destination','{{ d.name|replace("'","\\'")|replace('"','&quot;') }}','{{ d.image_url }}','{{ d.duration }}',{{ d.price_inr }})">Book</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOTELS ═══ -->
+<section id="hotels" class="section alt">
+  <div class="container">
+    <span class="eyebrow" data-lang="hotels_eyebrow">Places to Stay</span>
+    <div class="sec-hd">
+      <div><h2 class="heading" data-lang="hotels_heading">Curated Hotels</h2><p class="subhead" data-lang="hotels_subhead">Hand-selected stays from palace suites to boutique retreats — all with transparent INR pricing.</p></div>
+      <div class="filters">
+        <button class="filt act" onclick="fhotel(this,'all')">All</button>
+        <button class="filt" onclick="fhotel(this,'5')">⭐⭐⭐⭐⭐</button>
+        <button class="filt" onclick="fhotel(this,'4')">⭐⭐⭐⭐</button>
+        <button class="filt" onclick="fhotel(this,'3')">⭐⭐⭐</button>
+      </div>
+    </div>
+    <div class="g4" id="hotels-grid">
+      {% for h in hotels %}
+      <div class="hc" data-st="{{ h.stars }}" data-nm="{{ h.name|lower }}">
+        <div class="hc-img">
+          <img src="{{ h.image_url }}" alt="{{ h.name }}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80'"/>
+          <div class="hc-stars">{% for i in range(h.stars) %}★{% endfor %}</div>
+          <div class="hc-ci">✓ Check-in {{ h.checkin }}</div>
+        </div>
+        <div class="hc-body">
+          <h4 class="hc-name">{{ h.name }}</h4>
+          <div class="hc-loc">📍 {{ h.address }}</div>
+          <p class="hc-desc">{{ h.description }}</p>
+          <div class="pills">{% for a in h.amenities.split('|')[:4] %}<span class="pill">{{ a }}</span>{% endfor %}</div>
+          <div class="hc-ft">
+            <div class="hc-pr">₹{{ '{:,.0f}'.format(h.price_inr) }} <small>/ night</small></div>
+            <button class="btn btn-teal btn-sm" onclick="openBook('Hotel','{{ h.name|replace("'","\\'")|replace('"','&quot;') }}','{{ h.image_url }}','per night',{{ h.price_inr }})">Reserve</button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TOURIST GUIDES ═══ -->
+<section id="guides" class="section linen">
+  <div class="container">
+    <span class="eyebrow" data-lang="guides_eyebrow">Local Experts</span>
+    <div class="sec-hd">
+      <div><h2 class="heading" data-lang="guides_heading">Your Personal Tourist Guide</h2><p class="subhead" data-lang="guides_subhead">Certified local guides with deep cultural knowledge, multiple languages and direct contact details.</p></div>
+      <div class="filters">
+        <button class="filt act" onclick="fguide(this,'all')">All Guides</button>
+        <button class="filt" onclick="fguide(this,'India')">🇮🇳 India</button>
+        <button class="filt" onclick="fguide(this,'Europe')">🇪🇺 Europe</button>
+        <button class="filt" onclick="fguide(this,'Asia')">🌏 Asia</button>
+        <button class="filt" onclick="fguide(this,'World')">🌍 World</button>
+      </div>
+    </div>
+    <div class="g5" id="guides-grid">
+      {% for g in guides %}
+      {% set dest = destinations|selectattr('id','equalto',g.destination_id)|first %}
+      <div class="gc" data-dest="{{ dest.country if dest else '' }}" data-nm="{{ g.name|lower }}">
+        <img class="gc-photo" src="{{ g.photo }}" alt="{{ g.name }}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200'"/>
+        <div class="gc-name">{{ g.name }}</div>
+        <div class="gc-dest">📍 {% if dest %}{{ dest.name }}{% endif %}</div>
+        <div class="gc-exp">{{ g.experience }} Experience · ⭐ {{ g.rating }}</div>
+        <div class="gc-langs">
+          {% for lang in g.languages.split(', ')[:3] %}<span class="badge badge-teal" style="font-size:.6rem;">{{ lang }}</span>{% endfor %}
+        </div>
+        <p class="gc-bio">{{ g.bio }}</p>
+        <div class="gc-contact">
+          <a href="tel:{{ g.phone }}">📞 {{ g.phone }}</a>
+          <a href="mailto:{{ g.email }}">✉ {{ g.email }}</a>
+        </div>
+        <div style="font-size:.74rem;color:var(--ink3);margin-bottom:.8rem;text-align:left;">🎯 {{ g.speciality }}</div>
+        <button class="btn btn-saffron btn-sm btn-full" onclick="contactGuide('{{ g.name|replace("'","\\'")|replace('"','&quot;') }}','{{ g.phone }}','{{ g.email }}')">Contact Guide</button>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PACKAGES ═══ -->
+<section id="packages" class="section">
+  <div class="container">
+    <span class="eyebrow" data-lang="pkg_eyebrow">Complete Experiences</span>
+    <div class="sec-hd">
+      <div><h2 class="heading" data-lang="pkg_heading">Trip Packages</h2><p class="subhead" data-lang="pkg_subhead">All-inclusive bundles with flights, hotels, guides and tours — priced in ₹ INR.</p></div>
+    </div>
+    <div class="g3" id="pkg-grid">
+      {% for p in packages %}
+      <div class="pc" data-nm="{{ p.title|lower }}">
+        <div class="pc-img">
+          <img src="{{ p.image_url }}" alt="{{ p.title }}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800&q=80'"/>
+          {% if p.tag %}<span class="badge badge-{% if p.tag=='LUXURY' %}gold{% elif p.tag=='ADVENTURE' %}ruby{% elif p.tag=='WELLNESS' %}teal{% elif p.tag=='BESTSELLER' %}saffron{% else %}ink{% endif %}" style="position:absolute;top:.85rem;right:.85rem;">{{ p.tag }}</span>{% endif %}
+        </div>
+        <div class="pc-body">
+          <h4 class="pc-t">{{ p.title }}</h4>
+          <p class="pc-d">{{ p.description }}</p>
+          <div>
+            <div class="pc-inc-t" data-lang="includes">Includes</div>
+            {% for inc in p.includes.split('|')[:4] %}<div class="pc-row">{{ inc }}</div>{% endfor %}
+          </div>
+          <div class="pc-ft">
+            <div>
+              <div class="pc-pr">₹{{ '{:,.0f}'.format(p.price_inr) }}</div>
+              <div class="pc-dur">🕐 {{ p.duration }}</div>
+            </div>
+            <button class="btn btn-saffron btn-sm" onclick="openBook('Package','{{ p.title|replace("'","\\'")|replace('"','&quot;') }}','{{ p.image_url }}','{{ p.duration }}',{{ p.price_inr }})">Book Package</button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WORLD MAP ═══ -->
+<section id="map-section" class="section alt">
+  <div class="container">
+    <span class="eyebrow">Destination Atlas</span>
+    <div class="sec-hd">
+      <div><h2 class="heading">📍 Interactive Destination Map</h2><p class="subhead">Click any pin to explore destinations, view details and book instantly.</p></div>
+      <div class="filters">
+        <button class="filt act" onclick="mapFilter(this,'all')">All ({{ destinations|length }})</button>
+        <button class="filt" onclick="mapFilter(this,'India')">🇮🇳 India</button>
+        <button class="filt" onclick="mapFilter(this,'Europe')">🇪🇺 Europe</button>
+        <button class="filt" onclick="mapFilter(this,'Asia')">🌏 Asia</button>
+        <button class="filt" onclick="mapFilter(this,'World')">🌍 World</button>
+      </div>
+    </div>
+    <!-- Map Container -->
+    <div style="position:relative;border-radius:var(--r2);overflow:hidden;box-shadow:var(--s3);border:1px solid var(--bdr);">
+      <div id="map" style="width:100%;height:520px;background:linear-gradient(135deg,#e8f4f8 0%,#d4e9f7 100%);"></div>
+      <div id="map-fallback" style="display:none;width:100%;height:520px;background:var(--pearl);border-radius:var(--r2);position:relative;overflow:hidden;">
+        <!-- SVG World Map Fallback -->
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;">
+          <div style="font-size:3rem;">🗺️</div>
+          <p style="font-size:.88rem;color:var(--ink3);">Interactive map — connect to internet for full map view</p>
+        </div>
+        <div id="map-pins-container" style="position:absolute;inset:0;"></div>
+      </div>
+    </div>
+    <!-- Destination Quick Cards -->
+    <div style="margin-top:1.8rem;">
+      <div id="map-dest-grid" class="g5">
+        {% for d in destinations %}
+        <div class="dc" style="cursor:pointer;" onclick="flyToPin({{ d.lat }},{{ d.lng }},'{{ d.name|replace("'","\\'") }}',{{ d.id }})" data-country="{{ d.country }}">
+          <div class="dc-img" style="height:130px;">
+            <img src="{{ d.image_url }}" alt="{{ d.name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;"/>
+            <div class="dc-rt">⭐ {{ d.rating }}</div>
+          </div>
+          <div class="dc-body" style="padding:.8rem;">
+            <div style="font-size:.72rem;color:var(--ink3);margin-bottom:.2rem;">📍 {{ d.country }}</div>
+            <div style="font-size:.86rem;font-weight:600;color:var(--ink);margin-bottom:.35rem;">{{ d.name }}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:.82rem;color:var(--saffron);font-weight:700;">₹{{ '{:,.0f}'.format(d.price_inr) }}</span>
+              <button class="btn btn-saffron btn-sm" style="padding:.25rem .6rem;font-size:.68rem;" onclick="event.stopPropagation();viewDest({{ d.id }})">View</button>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EMERGENCY INFORMATION ═══ -->
+<section id="emergency" class="section" style="background:linear-gradient(135deg,#fff7ed 0%,#fef3c7 100%);">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--ruby);">Safety First</span>
+    <div class="sec-hd">
+      <div>
+        <h2 class="heading" style="color:var(--ink);">🚨 Emergency Information</h2>
+        <p class="subhead">Critical emergency contacts for every destination — save before you travel. Your safety is our priority.</p>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <div style="background:var(--white);border:1.5px solid var(--bdr);border-radius:8px;padding:.5rem 1rem;font-size:.78rem;font-weight:600;color:var(--ruby);">📞 India Helpline: 1363</div>
+        <div style="background:var(--white);border:1.5px solid var(--bdr);border-radius:8px;padding:.5rem 1rem;font-size:.78rem;font-weight:600;color:var(--teal);">🌍 EU Emergency: 112</div>
+      </div>
+    </div>
+
+    <!-- Global Emergency Banner -->
+    <div style="background:linear-gradient(135deg,#7f1d1d,#991b1b);border-radius:var(--r2);padding:1.5rem 2rem;margin-bottom:2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.3rem;">🆘 Universal Emergency Numbers</div>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.7);">These numbers work in most countries when calling from a mobile phone</p>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.7rem 1.2rem;text-align:center;">
+          <div style="font-size:1.4rem;font-weight:700;color:#fbbf24;">112</div>
+          <div style="font-size:.68rem;color:rgba(255,255,255,.7);">International</div>
+        </div>
+        <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.7rem 1.2rem;text-align:center;">
+          <div style="font-size:1.4rem;font-weight:700;color:#fbbf24;">911</div>
+          <div style="font-size:.68rem;color:rgba(255,255,255,.7);">USA/Canada</div>
+        </div>
+        <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.7rem 1.2rem;text-align:center;">
+          <div style="font-size:1.4rem;font-weight:700;color:#fbbf24;">999</div>
+          <div style="font-size:.68rem;color:rgba(255,255,255,.7);">UK/Gulf</div>
+        </div>
+        <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.7rem 1.2rem;text-align:center;">
+          <div style="font-size:1.4rem;font-weight:700;color:#fbbf24;">100/102</div>
+          <div style="font-size:.68rem;color:rgba(255,255,255,.7);">India</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Destination Emergency Cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.2rem;">
+      {% for d in destinations %}
+      <div style="background:var(--white);border-radius:var(--r2);border:1px solid var(--bdr);overflow:hidden;box-shadow:var(--s1);transition:var(--tr);" onmouseenter="this.style.boxShadow='var(--s3)';this.style.transform='translateY(-3px)'" onmouseleave="this.style.boxShadow='var(--s1)';this.style.transform=''">
+        <!-- Header -->
+        <div style="display:flex;align-items:center;gap:.8rem;padding:.9rem 1.1rem;background:linear-gradient(135deg,var(--ink),#2d2520);border-bottom:2px solid var(--saffron);">
+          <img src="{{ d.image_url }}" alt="{{ d.name }}" style="width:44px;height:44px;border-radius:8px;object-fit:cover;flex-shrink:0;"/>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:#fff;">{{ d.name }}</div>
+            <div style="font-size:.7rem;color:rgba(255,255,255,.5);">📍 {{ d.country }}</div>
+          </div>
+          <span style="margin-left:auto;font-size:1.3rem;">🚨</span>
+        </div>
+        <!-- Emergency Contacts -->
+        <div style="padding:.9rem 1.1rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.7rem;">
+            <a href="tel:{{ d.emergency_police }}" style="display:flex;align-items:center;gap:.4rem;background:#fef2f2;border:1px solid #fecaca;border-radius:7px;padding:.45rem .65rem;text-decoration:none;transition:var(--tr);" onmouseenter="this.style.background='#fee2e2'" onmouseleave="this.style.background='#fef2f2'">
+              <span style="font-size:1rem;">👮</span>
+              <div><div style="font-size:.65rem;font-weight:700;color:#991b1b;text-transform:uppercase;letter-spacing:.05em;">Police</div><div style="font-size:.82rem;font-weight:700;color:#7f1d1d;">{{ d.emergency_police }}</div></div>
+            </a>
+            <a href="tel:{{ d.emergency_ambulance }}" style="display:flex;align-items:center;gap:.4rem;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;padding:.45rem .65rem;text-decoration:none;transition:var(--tr);" onmouseenter="this.style.background='#dcfce7'" onmouseleave="this.style.background='#f0fdf4'">
+              <span style="font-size:1rem;">🚑</span>
+              <div><div style="font-size:.65rem;font-weight:700;color:#166534;text-transform:uppercase;letter-spacing:.05em;">Ambulance</div><div style="font-size:.82rem;font-weight:700;color:#14532d;">{{ d.emergency_ambulance }}</div></div>
+            </a>
+            <a href="tel:{{ d.emergency_fire }}" style="display:flex;align-items:center;gap:.4rem;background:#fff7ed;border:1px solid #fed7aa;border-radius:7px;padding:.45rem .65rem;text-decoration:none;transition:var(--tr);" onmouseenter="this.style.background='#ffedd5'" onmouseleave="this.style.background='#fff7ed'">
+              <span style="font-size:1rem;">🚒</span>
+              <div><div style="font-size:.65rem;font-weight:700;color:#9a3412;text-transform:uppercase;letter-spacing:.05em;">Fire</div><div style="font-size:.82rem;font-weight:700;color:#7c2d12;">{{ d.emergency_fire }}</div></div>
+            </a>
+            <a href="tel:{{ d.emergency_tourist_helpline }}" style="display:flex;align-items:center;gap:.4rem;background:var(--tealp);border:1px solid rgba(20,184,166,.3);border-radius:7px;padding:.45rem .65rem;text-decoration:none;transition:var(--tr);" onmouseenter="this.style.background='#ccfbf1'" onmouseleave="this.style.background='var(--tealp)'">
+              <span style="font-size:1rem;">🧳</span>
+              <div><div style="font-size:.65rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.05em;">Tourist Help</div><div style="font-size:.78rem;font-weight:700;color:#0f766e;">{{ d.emergency_tourist_helpline }}</div></div>
+            </a>
+          </div>
+          <!-- Hospital -->
+          <div style="background:var(--snow);border-radius:7px;padding:.5rem .7rem;margin-bottom:.55rem;font-size:.76rem;border:1px solid var(--bdr);">
+            <span style="font-weight:700;color:var(--ink);">🏥 Hospital: </span>
+            <span style="color:var(--ink3);">{{ d.emergency_hospital }}</span>
+          </div>
+          <!-- Safety Notes -->
+          <div style="background:#fffbeb;border-radius:7px;padding:.5rem .7rem;font-size:.73rem;color:#92400e;line-height:1.6;border:1px solid #fde68a;">
+            <span style="font-weight:700;">⚠ Safety Note: </span>{{ d.emergency_notes }}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- TourVista 24/7 Support -->
+    <div style="background:linear-gradient(135deg,var(--teal),var(--teal2));border-radius:var(--r2);padding:2rem 2.5rem;margin-top:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:.3rem;">🛡️ TourVista 24/7 Emergency Support</div>
+        <p style="font-size:.84rem;color:rgba(255,255,255,.75);">Our India-based support team is always available to assist in Hindi, Tamil, English and more languages.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.65rem;flex-shrink:0;">
+        <a href="tel:+918001234567" class="btn btn-saffron">📞 +91 800 123 4567</a>
+        <a href="mailto:sos@tourvista.in" class="btn btn-ghost" style="border-color:rgba(255,255,255,.4);color:#fff;">✉ sos@tourvista.in</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section id="reviews" class="section alt">
+  <div class="container">
+    <span class="eyebrow center" data-lang="rev_eyebrow">Traveller Stories</span>
+    <h2 class="heading center" style="max-width:560px;margin:0 auto .8rem;" data-lang="rev_heading">What Our Travellers Say</h2>
+    <p class="subhead center" style="margin:0 auto 2.2rem;" data-lang="rev_subhead">Real reviews from real adventurers who trusted TourVista.</p>
+    <div class="g4" id="rev-grid">
+      {% for r in reviews %}
+      <div class="rvc">
+        <div class="rvc-stars">{% for i in range(r.rating) %}★{% endfor %}</div>
+        <p class="rvc-txt">{{ r.comment }}</p>
+        <div class="rvc-au">
+          <div class="rvc-av">{{ r.avatar_letter }}</div>
+          <div><div class="rvc-name">{{ r.name }}</div><div class="rvc-date">{{ r.date }}</div></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <!-- Review Form -->
+    <div class="rv-form">
+      <h3 data-lang="rv_form_t">Share Your Experience</h3>
+      <p data-lang="rv_form_d">Travelled with us? Leave a review and help other travellers.</p>
+      <div class="star-pick" id="sp">
+        <span onclick="setStars(1)">★</span><span onclick="setStars(2)">★</span>
+        <span onclick="setStars(3)">★</span><span onclick="setStars(4)">★</span><span onclick="setStars(5)">★</span>
+      </div>
+      <div class="fgrid" style="margin-bottom:.9rem;">
+        <div class="ff"><label data-lang="your_name">Your Name</label><input class="fc" id="rv-nm" placeholder="Priya Sharma"/></div>
+        <div class="ff"><label data-lang="destination">Destination Visited</label>
+          <select class="fc" id="rv-dest">
+            {% for d in destinations %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="ff full"><label data-lang="your_review">Your Review</label><textarea class="fc" id="rv-txt" rows="3" placeholder="Tell us about your experience…" style="resize:vertical;"></textarea></div>
+      </div>
+      <button class="btn btn-saffron" onclick="submitRev()" data-lang="submit_review">✦ Submit Review</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOKING HISTORY ═══ -->
+<section id="bookings" class="section linen">
+  <div class="container">
+    <span class="eyebrow" data-lang="bk_eyebrow">Passenger Records</span>
+    <div class="sec-hd">
+      <div><h2 class="heading" data-lang="bk_heading">Booking History</h2><p class="subhead" data-lang="bk_subhead">Complete records of all passenger bookings with payment status and trip details.</p></div>
+      <button class="btn btn-saffron btn-sm" onclick="openBook('Trip','','','',0)" data-lang="new_booking">+ New Booking</button>
+    </div>
+    <div class="bk-wrap">
+      <div class="bk-toolbar">
+        <div class="bk-search">
+          🔍 <input type="text" id="bk-q" placeholder="Search by name, ref, destination…" oninput="filterBookings()"/>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+          <button class="filt act" onclick="filterBkStatus(this,'all')" data-lang="all">All</button>
+          <button class="filt" onclick="filterBkStatus(this,'Confirmed')">✅ <span data-lang="confirmed">Confirmed</span></button>
+          <button class="filt" onclick="filterBkStatus(this,'Pending')">⏳ <span data-lang="pending">Pending</span></button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="bk-tbl" id="bk-tbl">
+          <thead>
+            <tr>
+              <th data-lang="th_ref">Booking Ref</th>
+              <th data-lang="th_passenger">Passenger</th>
+              <th data-lang="th_contact">Contact</th>
+              <th data-lang="th_type">Type</th>
+              <th data-lang="th_item">Destination / Item</th>
+              <th data-lang="th_dates">Dates</th>
+              <th data-lang="th_guests">Guests</th>
+              <th data-lang="th_amount">Amount (₹)</th>
+              <th data-lang="th_payment">Payment</th>
+              <th data-lang="th_status">Status</th>
+              <th>Invoice</th>
+            </tr>
+          </thead>
+          <tbody id="bk-body">
+            {% for b in bookings %}
+            <tr data-status="{{ b.status }}" data-search="{{ b.booking_ref|lower }} {{ b.passenger_name|lower }} {{ b.item_name|lower }} {{ b.email|lower }}">
+              <td><span class="bk-ref">{{ b.booking_ref }}</span></td>
+              <td>
+                <div style="font-weight:600;color:var(--ink);font-size:.84rem;">{{ b.passenger_name }}</div>
+                {% if b.nationality %}<div style="font-size:.72rem;color:var(--ink3);">🌐 {{ b.nationality }}</div>{% endif %}
+              </td>
+              <td>
+                <div style="font-size:.78rem;color:var(--ink2);">{{ b.email }}</div>
+                <div style="font-size:.76rem;color:var(--ink3);">{{ b.phone }}</div>
+              </td>
+              <td><span class="badge badge-{% if b.booking_type=='Hotel' %}teal{% elif b.booking_type=='Package' %}gold{% else %}saffron{% endif %}">{{ b.booking_type }}</span></td>
+              <td style="max-width:150px;font-size:.8rem;">{{ b.item_name }}</td>
+              <td style="font-size:.78rem;white-space:nowrap;">
+                {% if b.check_in %}{{ b.check_in }}<br><span style="color:var(--ink3);">→ {{ b.check_out or '—' }}</span>{% else %}—{% endif %}
+              </td>
+              <td style="text-align:center;">{{ b.guests }}</td>
+              <td><span class="bk-inr">₹{{ '{:,.0f}'.format(b.total_inr) }}</span></td>
+              <td><span class="badge badge-{% if b.payment_status=='Paid' %}teal{% else %}saffron{% endif %}">{{ b.payment_method or '—' }}</span></td>
+              <td><span class="status {{ b.status|lower }}">{{ b.status }}</span></td>
+              <td><a href="/invoice/{{ b.booking_ref }}" target="_blank" class="btn btn-outline btn-sm" style="font-size:.68rem;padding:.25rem .55rem;white-space:nowrap;" title="Download PDF Invoice">🧾 Invoice</a></td>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:1rem 1.5rem;border-top:1px solid var(--bdr);font-size:.78rem;color:var(--ink3);display:flex;justify-content:space-between;align-items:center;">
+        <span>Showing <strong id="bk-count">{{ bookings|length }}</strong> booking(s)</span>
+        <span>All amounts in Indian Rupees (₹ INR)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="section" style="padding:55px 0;">
+  <div class="container">
+    <div class="cta-strip">
+      <div class="cta-tx">
+        <h2 data-lang="cta_t">Ready for Your Next Adventure?</h2>
+        <p data-lang="cta_d">Our travel experts will craft the perfect journey tailored to your budget in ₹ INR.</p>
+      </div>
+      <div class="cta-ac">
+        <button class="btn btn-saffron" onclick="openBook('Trip','','','',0)" data-lang="plan_trip">Plan My Trip</button>
+        <a href="tel:+918001234567" class="btn btn-ghost">📞 +91 800 123 4567</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<section id="contact" class="section alt" style="padding:60px 0;">
+  <div class="container center">
+    <div class="nl-box">
+      <span class="eyebrow" data-lang="nl_eyebrow">Stay Updated</span>
+      <h3 data-lang="nl_t">Get Travel Deals in Your Inbox</h3>
+      <p data-lang="nl_d">Subscribe for exclusive ₹ INR deals, destination guides and expert travel tips.</p>
+      <div class="nl-form">
+        <input type="email" id="nl-em" placeholder="your@email.com"/>
+        <button class="btn btn-saffron" onclick="subNL()" data-lang="subscribe">Subscribe →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="ft-grid">
+      <div>
+        <div class="ft-brand">🧭 TourVista</div>
+        <p class="ft-desc" data-lang="ft_desc">India's trusted travel partner for extraordinary experiences. Expert-guided tours, handpicked hotels and memorable adventures — all priced transparently in ₹ INR since 2010.</p>
+        <div class="ft-soc">
+          <div class="soc">f</div><div class="soc">in</div><div class="soc">𝕏</div><div class="soc">▶</div><div class="soc">📸</div>
+        </div>
+      </div>
+      <div>
+        <div class="ft-t" data-lang="ft_dest">Destinations</div>
+        <div class="ft-lk">
+          <a href="#">Taj Mahal, Agra</a><a href="#">Kerala Backwaters</a><a href="#">Rajasthan Desert</a>
+          <a href="#">Leh Ladakh</a><a href="#">Varanasi Ghats</a><a href="#">Maldives</a>
+        </div>
+      </div>
+      <div>
+        <div class="ft-t" data-lang="ft_services">Services</div>
+        <div class="ft-lk">
+          <a href="#">Trip Packages</a><a href="#">Hotel Bookings</a><a href="#">Tour Guide Hire</a>
+          <a href="#">Travel Insurance</a><a href="#">Visa Assistance</a><a href="#">Custom Itineraries</a>
+        </div>
+      </div>
+      <div>
+        <div class="ft-t" data-lang="ft_contact">Contact Us</div>
+        <div class="ft-lk">
+          <a href="#">About TourVista</a><a href="#">Careers</a>
+          <a href="#">Privacy Policy</a><a href="#">Terms of Service</a>
+        </div>
+        <div style="margin-top:1.1rem;font-size:.8rem;line-height:2.1;color:rgba(255,255,255,.55);">
+          📧 hello@tourvista.in<br>
+          📞 +91 800 123 4567<br>
+          📍 Chennai, Tamil Nadu, India<br>
+          🕐 Mon–Sat, 9AM–7PM IST
+        </div>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2025 TourVista. All rights reserved. Prices in ₹ INR.</span>
+      <span>Made with ❤ in India 🇮🇳</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ BOOKING MODAL ═══ -->
+<div class="overlay" id="modal" onclick="ovClick(event)">
+  <div class="modal">
+    <div class="mo-hd">
+      <div><h3 id="m-t">Book Your Trip</h3><p id="m-sub">Fill in your travel details</p></div>
+      <button class="mo-cl" onclick="closeModal()">✕</button>
+    </div>
+    <div class="mo-body">
+      <div class="mo-info" id="m-info">
+        <img id="m-img" src="" alt="" style="display:none;border-radius:8px;object-fit:cover;"/>
+        <div><h4 id="m-nm" style="font-size:.95rem;color:var(--ink);margin-bottom:.2rem;"></h4><p id="m-det" style="font-size:.78rem;color:var(--ink3);"></p></div>
+      </div>
+      <div class="steps">
+        <button class="step act" onclick="gostep(this,'s1')" data-lang="step_details">1. Details</button>
+        <button class="step" onclick="gostep(this,'s2')" data-lang="step_payment">2. Payment</button>
+        <button class="step" onclick="gostep(this,'s3')" data-lang="step_confirm">3. Confirm</button>
+      </div>
+
+      <!-- Step 1: Passenger Details -->
+      <div id="s1">
+        <div class="fgrid">
+          <div class="ff"><label data-lang="full_name">Full Name *</label><input class="fc" id="b-nm" placeholder="Priya Sharma"/></div>
+          <div class="ff"><label data-lang="email">Email Address *</label><input class="fc" type="email" id="b-em" placeholder="priya@email.com"/></div>
+          <div class="ff"><label data-lang="phone">Phone Number</label><input class="fc" type="tel" id="b-ph" placeholder="+91 98765 43210"/></div>
+          <div class="ff"><label data-lang="nationality">Nationality</label><input class="fc" id="b-nat" placeholder="Indian"/></div>
+          <div class="ff"><label data-lang="passport">Passport / Aadhar No.</label><input class="fc" id="b-pass" placeholder="Z1234567 / XXXX-XXXX-XXXX"/></div>
+          <div class="ff"><label data-lang="guests">Number of Guests</label>
+            <select class="fc" id="b-guests" onchange="calcTotal()">
+              <option value="1">1 Guest</option><option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option><option value="4">4 Guests</option>
+              <option value="5">5 Guests</option><option value="6">6+ Guests</option>
+            </select>
+          </div>
+          <div class="ff"><label data-lang="checkin">Check-In Date</label><input class="fc" type="date" id="b-in"/></div>
+          <div class="ff"><label data-lang="checkout">Check-Out Date</label><input class="fc" type="date" id="b-out"/></div>
+          <div class="ff full"><label data-lang="special_req">Special Requests</label><textarea class="fc" id="b-req" rows="2" placeholder="Dietary needs, accessibility, room preferences…" style="resize:vertical;"></textarea></div>
+        </div>
+        <button class="btn btn-saffron btn-full" style="margin-top:1rem;" onclick="goPayment()" data-lang="continue_payment">Continue to Payment →</button>
+      </div>
+
+      <!-- Step 2: Payment -->
+      <div id="s2" style="display:none;">
+        <p style="font-size:.82rem;color:var(--ink3);margin-bottom:1.1rem;" data-lang="choose_payment">Choose your payment method (all amounts in ₹ INR):</p>
+        <div class="pay-grid">
+          <div class="pay-opt sel" onclick="selPay(this,'UPI')"><div class="pay-ic">📱</div><div class="pay-nm">UPI / GPay</div></div>
+          <div class="pay-opt" onclick="selPay(this,'Credit Card')"><div class="pay-ic">💳</div><div class="pay-nm">Credit Card</div></div>
+          <div class="pay-opt" onclick="selPay(this,'Debit Card')"><div class="pay-ic">🏦</div><div class="pay-nm">Debit Card</div></div>
+          <div class="pay-opt" onclick="selPay(this,'Net Banking')"><div class="pay-ic">🖥️</div><div class="pay-nm">Net Banking</div></div>
+          <div class="pay-opt" onclick="selPay(this,'EMI')"><div class="pay-ic">📅</div><div class="pay-nm">EMI / BNPL</div></div>
+          <div class="pay-opt" onclick="selPay(this,'Cash')"><div class="pay-ic">💵</div><div class="pay-nm">Cash / Office</div></div>
+        </div>
+        <!-- UPI fields -->
+        <div id="upi-flds" style="margin-bottom:1.1rem;">
+          <div class="ff"><label>UPI ID</label><input class="fc" id="upi-id" placeholder="yourname@upi / 9876543210@paytm"/></div>
+        </div>
+        <!-- Card fields -->
+        <div id="card-flds" style="display:none;margin-bottom:1.1rem;">
+          <div class="fgrid">
+            <div class="ff full"><label data-lang="card_number">Card Number</label><input class="fc" id="c-num" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)"/></div>
+            <div class="ff"><label data-lang="expiry">Expiry MM/YY</label><input class="fc" id="c-exp" placeholder="MM/YY" maxlength="5"/></div>
+            <div class="ff"><label>CVV</label><input class="fc" id="c-cvv" placeholder="123" maxlength="4"/></div>
+            <div class="ff full"><label data-lang="card_name">Cardholder Name</label><input class="fc" id="c-nm" placeholder="PRIYA SHARMA"/></div>
+          </div>
+        </div>
+        <!-- Price Summary in INR -->
+        <div class="price-box">
+          <div class="prow"><span data-lang="base_price">Base Price</span><span>₹<span id="ps-b">—</span></span></div>
+          <div class="prow"><span data-lang="guests_x">Guests</span><span id="ps-g">—</span></div>
+          <div class="prow"><span data-lang="gst">GST &amp; Taxes (12%)</span><span>₹<span id="ps-t">—</span></span></div>
+          <div class="prow" id="ps-emi-row" style="display:none;"><span>EMI (12 months)</span><span>₹<span id="ps-emi">—</span>/mo</span></div>
+          <div class="prow total"><span data-lang="total">Total</span><span class="inr-symbol">₹</span><span id="ps-tot">—</span></div>
+        </div>
+        <div style="background:var(--tealp);border:1px solid rgba(15,118,110,.2);border-radius:var(--r);padding:.75rem;margin-bottom:1rem;font-size:.76rem;color:var(--teal);">
+          🔒 Secure payment · 256-bit SSL encrypted · All amounts in ₹ INR
+        </div>
+        <div style="display:flex;gap:.7rem;">
+          <button class="btn btn-outline" onclick="gostep(document.querySelector('.step'),'s1');document.querySelectorAll('.step')[0].classList.add('act')" data-lang="back">← Back</button>
+          <button class="btn btn-saffron" style="flex:1;" onclick="goConfirm()" data-lang="review_booking">Review Booking →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Confirm -->
+      <div id="s3" style="display:none;">
+        <div style="background:var(--snow);border-radius:var(--r);padding:1.3rem;margin-bottom:1rem;border:1px solid var(--bdr);">
+          <h4 style="font-size:1rem;color:var(--ink);margin-bottom:.9rem;" data-lang="booking_summary">Booking Summary</h4>
+          <div id="conf-det" style="font-size:.84rem;color:var(--ink3);line-height:2.1;"></div>
+        </div>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:var(--r);padding:.85rem;margin-bottom:1rem;font-size:.78rem;color:#166534;">
+          ✅ Free cancellation 48hrs · 🔒 SSL secured · 📧 Instant confirmation · 🧾 Invoice in ₹ INR
+        </div>
+        <button class="btn btn-saffron btn-full" style="padding:.88rem;" onclick="submitBook()" data-lang="confirm_pay">✦ Confirm &amp; Pay in ₹ INR</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DESTINATION DETAIL MODAL ═══ -->
+<div class="overlay" id="dest-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal" style="max-width:680px;">
+    <div class="mo-hd">
+      <div><h3 id="dm-t">Destination Details</h3><p id="dm-sub">Full information &amp; guide contact</p></div>
+      <button class="mo-cl" onclick="document.getElementById('dest-modal').classList.remove('open')">✕</button>
+    </div>
+    <div class="mo-body" id="dm-body"></div>
+  </div>
+</div>
+
+<!-- ═══ GUIDE CONTACT MODAL ═══ -->
+<div class="overlay" id="guide-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal" style="max-width:480px;">
+    <div class="mo-hd">
+      <div><h3 id="gm-t">Contact Guide</h3><p>Get in touch directly</p></div>
+      <button class="mo-cl" onclick="document.getElementById('guide-modal').classList.remove('open')">✕</button>
+    </div>
+    <div class="mo-body" id="gm-body"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ═══ TRANSLATIONS ═══ -->
+<script>
+const T = {
+  en:{tagline:"Discover the World",nav_dest:"Destinations",nav_hotels:"Hotels",nav_guides:"Guides",nav_packages:"Packages",nav_reviews:"Reviews",nav_bookings:"My Bookings",book_now:"Book Now",hero_line1:"Discover",hero_line2:" Extraordinary",hero_line3:"Places Around the World",hero_sub:"Expert-curated travel experiences with certified local guides, handpicked hotels and unforgettable trip packages — all priced in Indian Rupees.",explore_dest:"✦ Explore Destinations",plan_trip:"↗ Plan My Trip",stat_dest:"Destinations",stat_guides:"Expert Guides",stat_travellers:"Happy Travellers",stat_satisfaction:"Satisfaction Rate",search_where:"Where to?",search_checkin:"Check In",search_checkout:"Check Out",search_guests:"Guests",search_btn:"Search",tab_dest:"Destination",tab_hotel:"Hotel",tab_guide:"Guide",tab_package:"Package",trust1_t:"Safe & Verified",trust1_d:"Every guide & hotel personally vetted by our India-based travel experts.",trust2_t:"Pay in Indian Rupees",trust2_d:"All prices in ₹ INR. Pay via UPI, Net Banking, Cards or Cash.",trust3_t:"24/7 Support",trust3_d:"Hindi & English support team available around the clock.",trust4_t:"Free Cancellation",trust4_d:"Cancel up to 48 hours before departure for a full refund.",dest_eyebrow:"Explore the Globe",dest_heading:"Top Destinations",dest_subhead:"Handpicked locations with expert local guides and prices in Indian Rupees.",filt_all:"All",filt_heritage:"Heritage",filt_beach:"Beach",filt_nature:"Nature",filt_culture:"Culture",filt_adventure:"Adventure",filt_city:"City",hotels_eyebrow:"Places to Stay",hotels_heading:"Curated Hotels",hotels_subhead:"Hand-selected stays from palace suites to boutique retreats.",guides_eyebrow:"Local Experts",guides_heading:"Your Personal Tourist Guide",guides_subhead:"Certified local guides with deep cultural knowledge and direct contact details.",pkg_eyebrow:"Complete Experiences",pkg_heading:"Trip Packages",pkg_subhead:"All-inclusive bundles with flights, hotels, guides and tours — priced in ₹ INR.",includes:"Includes",rev_eyebrow:"Traveller Stories",rev_heading:"What Our Travellers Say",rev_subhead:"Real reviews from real adventurers who trusted TourVista.",rv_form_t:"Share Your Experience",rv_form_d:"Travelled with us? Leave a review and help other travellers.",your_name:"Your Name",destination:"Destination Visited",your_review:"Your Review",submit_review:"✦ Submit Review",bk_eyebrow:"Passenger Records",bk_heading:"Booking History",bk_subhead:"Complete records of all passenger bookings with payment status.",new_booking:"+ New Booking",all:"All",confirmed:"Confirmed",pending:"Pending",th_ref:"Booking Ref",th_passenger:"Passenger",th_contact:"Contact",th_type:"Type",th_item:"Destination / Item",th_dates:"Dates",th_guests:"Guests",th_amount:"Amount (₹)",th_payment:"Payment",th_status:"Status",cta_t:"Ready for Your Next Adventure?",cta_d:"Our travel experts will craft the perfect journey tailored to your budget in ₹ INR.",nl_eyebrow:"Stay Updated",nl_t:"Get Travel Deals in Your Inbox",nl_d:"Subscribe for exclusive ₹ INR deals, destination guides and expert travel tips.",subscribe:"Subscribe →",ft_desc:"India's trusted travel partner for extraordinary experiences since 2010.",ft_dest:"Destinations",ft_services:"Services",ft_contact:"Contact Us",step_details:"1. Details",step_payment:"2. Payment",step_confirm:"3. Confirm",full_name:"Full Name *",email:"Email Address *",phone:"Phone Number",nationality:"Nationality",passport:"Passport / Aadhar No.",guests:"Number of Guests",checkin:"Check-In Date",checkout:"Check-Out Date",special_req:"Special Requests",continue_payment:"Continue to Payment →",choose_payment:"Choose your payment method (all amounts in ₹ INR):",card_number:"Card Number",expiry:"Expiry MM/YY",card_name:"Cardholder Name",base_price:"Base Price",guests_x:"Guests",gst:"GST & Taxes (12%)",total:"Total",back:"← Back",review_booking:"Review Booking →",booking_summary:"Booking Summary",confirm_pay:"✦ Confirm & Pay in ₹ INR"},
+
+  hi:{tagline:"दुनिया खोजें",nav_dest:"गंतव्य",nav_hotels:"होटल",nav_guides:"गाइड",nav_packages:"पैकेज",nav_reviews:"समीक्षाएं",nav_bookings:"बुकिंग",book_now:"अभी बुक करें",hero_line1:"खोजें",hero_line2:" असाधारण",hero_line3:"दुनिया भर के स्थान",hero_sub:"प्रमाणित स्थानीय गाइड के साथ विशेषज्ञ-चयनित यात्रा अनुभव — सभी कीमतें भारतीय रुपये में।",explore_dest:"✦ गंतव्य देखें",plan_trip:"↗ यात्रा योजना बनाएं",stat_dest:"गंतव्य",stat_guides:"विशेषज्ञ गाइड",stat_travellers:"खुश यात्री",stat_satisfaction:"संतुष्टि दर",search_where:"कहाँ जाना है?",search_checkin:"चेक इन",search_checkout:"चेक आउट",search_guests:"मेहमान",search_btn:"खोजें",tab_dest:"गंतव्य",tab_hotel:"होटल",tab_guide:"गाइड",tab_package:"पैकेज",trust1_t:"सुरक्षित और सत्यापित",trust1_d:"हर गाइड और होटल हमारे भारत-आधारित विशेषज्ञों द्वारा सत्यापित।",trust2_t:"भारतीय रुपये में भुगतान",trust2_d:"सभी कीमतें ₹ INR में। UPI, नेट बैंकिंग, कार्ड या नकद से भुगतान करें।",trust3_t:"24/7 सहायता",trust3_d:"हिंदी और अंग्रेजी सहायता टीम हर समय उपलब्ध।",trust4_t:"मुफ्त रद्दीकरण",trust4_d:"प्रस्थान से 48 घंटे पहले रद्द करें और पूरा रिफंड पाएं।",dest_eyebrow:"दुनिया देखें",dest_heading:"शीर्ष गंतव्य",dest_subhead:"विशेषज्ञ स्थानीय गाइड के साथ हाथ से चुने गए स्थान।",filt_all:"सभी",filt_heritage:"विरासत",filt_beach:"समुद्र तट",filt_nature:"प्रकृति",filt_culture:"संस्कृति",filt_adventure:"साहसिक",filt_city:"शहर",hotels_eyebrow:"ठहरने के स्थान",hotels_heading:"चुने हुए होटल",hotels_subhead:"महल से बुटीक तक — सभी INR में।",guides_eyebrow:"स्थानीय विशेषज्ञ",guides_heading:"आपका व्यक्तिगत पर्यटक गाइड",guides_subhead:"प्रमाणित स्थानीय गाइड जिनके पास गहरा सांस्कृतिक ज्ञान है।",pkg_eyebrow:"संपूर्ण अनुभव",pkg_heading:"यात्रा पैकेज",pkg_subhead:"उड़ान, होटल, गाइड सहित सब-इन-वन पैकेज — ₹ INR में।",includes:"शामिल है",rev_eyebrow:"यात्री कहानियां",rev_heading:"हमारे यात्री क्या कहते हैं",rev_subhead:"वास्तविक यात्रियों की वास्तविक समीक्षाएं।",rv_form_t:"अपना अनुभव साझा करें",rv_form_d:"हमारे साथ यात्रा की? समीक्षा छोड़ें।",your_name:"आपका नाम",destination:"गंतव्य",your_review:"आपकी समीक्षा",submit_review:"✦ समीक्षा सबमिट करें",bk_eyebrow:"यात्री रिकॉर्ड",bk_heading:"बुकिंग इतिहास",bk_subhead:"सभी यात्री बुकिंग का पूरा रिकॉर्ड।",new_booking:"+ नई बुकिंग",all:"सभी",confirmed:"पुष्टि",pending:"लंबित",th_ref:"बुकिंग रेफ",th_passenger:"यात्री",th_contact:"संपर्क",th_type:"प्रकार",th_item:"गंतव्य",th_dates:"तारीखें",th_guests:"मेहमान",th_amount:"राशि (₹)",th_payment:"भुगतान",th_status:"स्थिति",cta_t:"अगले साहसिक के लिए तैयार?",cta_d:"हमारे विशेषज्ञ आपके बजट में सही यात्रा बनाएंगे।",nl_eyebrow:"अपडेट रहें",nl_t:"इनबॉक्स में यात्रा ऑफर पाएं",nl_d:"विशेष ₹ INR ऑफर और गाइड के लिए सब्सक्राइब करें।",subscribe:"सब्सक्राइब →",ft_desc:"2010 से भारत का विश्वसनीय यात्रा भागीदार।",ft_dest:"गंतव्य",ft_services:"सेवाएं",ft_contact:"संपर्क करें",step_details:"1. विवरण",step_payment:"2. भुगतान",step_confirm:"3. पुष्टि करें",full_name:"पूरा नाम *",email:"ईमेल *",phone:"फोन नंबर",nationality:"राष्ट्रीयता",passport:"पासपोर्ट / आधार नंबर",guests:"मेहमानों की संख्या",checkin:"चेक-इन तारीख",checkout:"चेक-आउट तारीख",special_req:"विशेष अनुरोध",continue_payment:"भुगतान पर जारी रखें →",choose_payment:"भुगतान विधि चुनें (सभी राशि ₹ INR में):",card_number:"कार्ड नंबर",expiry:"समाप्ति MM/YY",card_name:"कार्डधारक नाम",base_price:"मूल कीमत",guests_x:"मेहमान",gst:"GST और कर (12%)",total:"कुल",back:"← वापस",review_booking:"बुकिंग समीक्षा →",booking_summary:"बुकिंग सारांश",confirm_pay:"✦ ₹ INR में पुष्टि और भुगतान करें"},
+
+  ta:{tagline:"உலகை கண்டறியுங்கள்",nav_dest:"இடங்கள்",nav_hotels:"ஹோட்டல்கள்",nav_guides:"வழிகாட்டிகள்",nav_packages:"தொகுப்புகள்",nav_reviews:"மதிப்புரைகள்",nav_bookings:"புக்கிங்",book_now:"இப்போது பதிவு செய்",hero_line1:"கண்டறியுங்கள்",hero_line2:" அசாதாரண",hero_line3:"உலகின் இடங்களை",hero_sub:"சான்றளிக்கப்பட்ட உள்ளூர் வழிகாட்டிகளுடன் — அனைத்தும் ₹ INR-ல்.",explore_dest:"✦ இடங்களை ஆராயுங்கள்",plan_trip:"↗ பயணம் திட்டமிடுங்கள்",stat_dest:"இடங்கள்",stat_guides:"நிபுணர் வழிகாட்டிகள்",stat_travellers:"மகிழ்ச்சியான பயணிகள்",stat_satisfaction:"திருப்தி விகிதம்",search_where:"எங்கு செல்ல?",search_checkin:"செக் இன்",search_checkout:"செக் அவுட்",search_guests:"விருந்தினர்கள்",search_btn:"தேடு",tab_dest:"இடம்",tab_hotel:"ஹோட்டல்",tab_guide:"வழிகாட்டி",tab_package:"தொகுப்பு",trust1_t:"பாதுகாப்பான மற்றும் சரிபார்க்கப்பட்டது",trust1_d:"ஒவ்வொரு வழிகாட்டியும் ஹோட்டலும் நிபுணர்களால் சரிபார்க்கப்பட்டது.",trust2_t:"இந்திய ரூபாயில் செலுத்துங்கள்",trust2_d:"அனைத்து விலைகளும் ₹ INR-ல். UPI, கார்டு, நெட் பேங்கிங் மூலம் செலுத்துங்கள்.",trust3_t:"24/7 ஆதரவு",trust3_d:"தமிழ் மற்றும் ஆங்கிலத்தில் ஆதரவு.",trust4_t:"இலவச ரத்து",trust4_d:"புறப்படுவதற்கு 48 மணி முன் ரத்து செய்யுங்கள்.",dest_eyebrow:"உலகை ஆராயுங்கள்",dest_heading:"சிறந்த இடங்கள்",dest_subhead:"நிபுணர் வழிகாட்டிகளுடன் தேர்ந்தெடுக்கப்பட்ட இடங்கள்.",filt_all:"அனைத்தும்",filt_heritage:"பாரம்பரியம்",filt_beach:"கடற்கரை",filt_nature:"இயற்கை",filt_culture:"கலாச்சாரம்",filt_adventure:"சாகசம்",filt_city:"நகரம்",hotels_eyebrow:"தங்குமிடங்கள்",hotels_heading:"தேர்ந்தெடுக்கப்பட்ட ஹோட்டல்கள்",hotels_subhead:"INR-ல் விலை நிர்ணயிக்கப்பட்ட சிறந்த தங்குமிடங்கள்.",guides_eyebrow:"உள்ளூர் நிபுணர்கள்",guides_heading:"உங்கள் தனிப்பட்ட சுற்றுலா வழிகாட்டி",guides_subhead:"ஆழமான கலாசார அறிவு கொண்ட சான்றளிக்கப்பட்ட வழிகாட்டிகள்.",pkg_eyebrow:"முழுமையான அனுபவங்கள்",pkg_heading:"சுற்றுலா தொகுப்புகள்",pkg_subhead:"விமானம், ஹோட்டல், வழிகாட்டி உட்பட — ₹ INR-ல்.",includes:"உள்ளடங்கியது",rev_eyebrow:"பயணி கதைகள்",rev_heading:"எங்கள் பயணிகள் என்ன சொல்கிறார்கள்",rev_subhead:"TourVista-ஐ நம்பிய பயணிகளின் உண்மையான மதிப்புரைகள்.",rv_form_t:"உங்கள் அனுபவத்தை பகிருங்கள்",rv_form_d:"எங்களுடன் பயணித்தீர்களா? மதிப்புரை விடுங்கள்.",your_name:"உங்கள் பெயர்",destination:"சென்ற இடம்",your_review:"உங்கள் மதிப்புரை",submit_review:"✦ மதிப்புரை சமர்ப்பி",bk_eyebrow:"பயணி பதிவுகள்",bk_heading:"புக்கிங் வரலாறு",bk_subhead:"அனைத்து பயணி புக்கிங் பதிவுகள்.",new_booking:"+ புதிய புக்கிங்",all:"அனைத்தும்",confirmed:"உறுதிப்படுத்தப்பட்டது",pending:"நிலுவையில்",th_ref:"புக்கிங் குறிப்பு",th_passenger:"பயணி",th_contact:"தொடர்பு",th_type:"வகை",th_item:"இடம்",th_dates:"தேதிகள்",th_guests:"விருந்தினர்கள்",th_amount:"தொகை (₹)",th_payment:"கட்டணம்",th_status:"நிலை",cta_t:"அடுத்த சாகசத்திற்கு தயாரா?",cta_d:"எங்கள் நிபுணர்கள் உங்கள் பட்ஜெட்டில் சரியான பயணம் வகுப்பார்கள்.",nl_eyebrow:"புதுப்பித்த நிலையில் இருங்கள்",nl_t:"இன்பாக்ஸில் பயண சலுகைகள் பெறுங்கள்",nl_d:"சிறப்பு ₹ INR சலுகைகளுக்கு சந்தா செலுத்துங்கள்.",subscribe:"சந்தா செய் →",ft_desc:"2010 முதல் இந்தியாவின் நம்பகமான பயண கூட்டாளி.",ft_dest:"இடங்கள்",ft_services:"சேவைகள்",ft_contact:"தொடர்பு கொள்ளுங்கள்",step_details:"1. விவரங்கள்",step_payment:"2. கட்டணம்",step_confirm:"3. உறுதிப்படுத்து",full_name:"முழு பெயர் *",email:"மின்னஞ்சல் *",phone:"தொலைபேசி எண்",nationality:"தேசியம்",passport:"கடவுச்சீட்டு / ஆதார்",guests:"விருந்தினர்கள் எண்ணிக்கை",checkin:"செக்-இன் தேதி",checkout:"செக்-அவுட் தேதி",special_req:"சிறப்பு கோரிக்கைகள்",continue_payment:"கட்டணத்திற்கு தொடரவும் →",choose_payment:"கட்டண முறை தேர்வு செய்யுங்கள் (₹ INR-ல்):",card_number:"கார்டு எண்",expiry:"காலாவதி MM/YY",card_name:"கார்டு வைத்திருப்பவர் பெயர்",base_price:"அடிப்படை விலை",guests_x:"விருந்தினர்கள்",gst:"GST மற்றும் வரிகள் (12%)",total:"மொத்தம்",back:"← திரும்பு",review_booking:"புக்கிங் மதிப்பாய்வு →",booking_summary:"புக்கிங் சுருக்கம்",confirm_pay:"✦ ₹ INR-ல் உறுதிப்படுத்து"},
+
+  fr:{tagline:"Découvrir le monde",nav_dest:"Destinations",nav_hotels:"Hôtels",nav_guides:"Guides",nav_packages:"Forfaits",nav_reviews:"Avis",nav_bookings:"Mes réservations",book_now:"Réserver",hero_line1:"Découvrez",hero_line2:" l'Extraordinaire",hero_line3:"aux quatre coins du monde",hero_sub:"Expériences de voyage expertes avec des guides locaux certifiés — tous les prix en ₹ INR.",explore_dest:"✦ Explorer les destinations",plan_trip:"↗ Planifier mon voyage",stat_dest:"Destinations",stat_guides:"Guides experts",stat_travellers:"Voyageurs satisfaits",stat_satisfaction:"Taux de satisfaction",search_where:"Où aller?",search_checkin:"Arrivée",search_checkout:"Départ",search_guests:"Voyageurs",search_btn:"Rechercher",tab_dest:"Destination",tab_hotel:"Hôtel",tab_guide:"Guide",tab_package:"Forfait",trust1_t:"Sûr et vérifié",trust1_d:"Chaque guide et hôtel vérifié par nos experts.",trust2_t:"Paiement en Roupies indiennes",trust2_d:"Tous les prix en ₹ INR.",trust3_t:"Support 24/7",trust3_d:"Équipe disponible à toute heure.",trust4_t:"Annulation gratuite",trust4_d:"Annulez 48h avant pour remboursement complet.",dest_eyebrow:"Explorer le monde",dest_heading:"Meilleures destinations",dest_subhead:"Lieux sélectionnés avec guides locaux experts.",filt_all:"Tout",filt_heritage:"Patrimoine",filt_beach:"Plage",filt_nature:"Nature",filt_culture:"Culture",filt_adventure:"Aventure",filt_city:"Ville",hotels_eyebrow:"Où séjourner",hotels_heading:"Hôtels sélectionnés",hotels_subhead:"Des suites de palais aux retraites boutique.",guides_eyebrow:"Experts locaux",guides_heading:"Votre guide touristique personnel",guides_subhead:"Guides certifiés avec contacts directs.",pkg_eyebrow:"Expériences complètes",pkg_heading:"Forfaits voyage",pkg_subhead:"Tout inclus — en ₹ INR.",includes:"Comprend",rev_eyebrow:"Témoignages",rev_heading:"Ce que disent nos voyageurs",rev_subhead:"Vrais avis de vrais aventuriers.",rv_form_t:"Partagez votre expérience",rv_form_d:"Vous avez voyagé avec nous? Laissez un avis.",your_name:"Votre nom",destination:"Destination visitée",your_review:"Votre avis",submit_review:"✦ Soumettre l'avis",bk_eyebrow:"Dossiers passagers",bk_heading:"Historique des réservations",bk_subhead:"Tous les dossiers de réservation.",new_booking:"+ Nouvelle réservation",all:"Tout",confirmed:"Confirmé",pending:"En attente",th_ref:"Référence",th_passenger:"Passager",th_contact:"Contact",th_type:"Type",th_item:"Destination",th_dates:"Dates",th_guests:"Voyageurs",th_amount:"Montant (₹)",th_payment:"Paiement",th_status:"Statut",cta_t:"Prêt pour votre prochaine aventure?",cta_d:"Nos experts créeront le voyage parfait selon votre budget.",nl_eyebrow:"Restez informé",nl_t:"Recevez des offres de voyage",nl_d:"Abonnez-vous pour des offres exclusives en ₹ INR.",subscribe:"S'abonner →",ft_desc:"Partenaire voyage de confiance de l'Inde depuis 2010.",ft_dest:"Destinations",ft_services:"Services",ft_contact:"Nous contacter",step_details:"1. Détails",step_payment:"2. Paiement",step_confirm:"3. Confirmation",full_name:"Nom complet *",email:"Email *",phone:"Téléphone",nationality:"Nationalité",passport:"Passeport / ID",guests:"Nombre de voyageurs",checkin:"Arrivée",checkout:"Départ",special_req:"Demandes spéciales",continue_payment:"Continuer vers le paiement →",choose_payment:"Choisissez votre mode de paiement (en ₹ INR):",card_number:"Numéro de carte",expiry:"Expiration MM/AA",card_name:"Nom du titulaire",base_price:"Prix de base",guests_x:"Voyageurs",gst:"TVA & Taxes (12%)",total:"Total",back:"← Retour",review_booking:"Examiner la réservation →",booking_summary:"Récapitulatif",confirm_pay:"✦ Confirmer & Payer en ₹ INR"},
+
+  de:{tagline:"Die Welt entdecken",nav_dest:"Reiseziele",nav_hotels:"Hotels",nav_guides:"Reiseführer",nav_packages:"Pakete",nav_reviews:"Bewertungen",nav_bookings:"Meine Buchungen",book_now:"Jetzt buchen",hero_line1:"Entdecken Sie",hero_line2:" Außergewöhnliche",hero_line3:"Orte auf der ganzen Welt",hero_sub:"Kuratierte Reiseerlebnisse mit zertifizierten lokalen Guides — alle Preise in ₹ INR.",explore_dest:"✦ Reiseziele entdecken",plan_trip:"↗ Reise planen",stat_dest:"Reiseziele",stat_guides:"Experten-Guides",stat_travellers:"Glückliche Reisende",stat_satisfaction:"Zufriedenheitsrate",search_where:"Wohin?",search_checkin:"Check-in",search_checkout:"Check-out",search_guests:"Gäste",search_btn:"Suchen",tab_dest:"Reiseziel",tab_hotel:"Hotel",tab_guide:"Guide",tab_package:"Paket",trust1_t:"Sicher & verifiziert",trust1_d:"Jeder Guide und jedes Hotel von unseren Experten geprüft.",trust2_t:"Zahlung in indischen Rupien",trust2_d:"Alle Preise in ₹ INR. Per UPI, Karte oder Überweisung.",trust3_t:"24/7 Support",trust3_d:"Support-Team rund um die Uhr erreichbar.",trust4_t:"Kostenlose Stornierung",trust4_d:"Bis 48 Stunden vor Abreise kostenlos stornieren.",dest_eyebrow:"Die Welt erkunden",dest_heading:"Top-Reiseziele",dest_subhead:"Handverlesene Orte mit erfahrenen lokalen Guides.",filt_all:"Alle",filt_heritage:"Erbe",filt_beach:"Strand",filt_nature:"Natur",filt_culture:"Kultur",filt_adventure:"Abenteuer",filt_city:"Stadt",hotels_eyebrow:"Unterkunft",hotels_heading:"Ausgewählte Hotels",hotels_subhead:"Von Palastsuiten bis Boutiquehotels.",guides_eyebrow:"Lokale Experten",guides_heading:"Ihr persönlicher Reiseführer",guides_subhead:"Zertifizierte lokale Guides mit direkten Kontaktdaten.",pkg_eyebrow:"Komplette Erlebnisse",pkg_heading:"Reisepakete",pkg_subhead:"Alles inklusive — in ₹ INR.",includes:"Inklusive",rev_eyebrow:"Reisende berichten",rev_heading:"Was unsere Reisenden sagen",rev_subhead:"Echte Bewertungen von echten Abenteurern.",rv_form_t:"Erfahrung teilen",rv_form_d:"Mit uns gereist? Hinterlassen Sie eine Bewertung.",your_name:"Ihr Name",destination:"Besuchtes Reiseziel",your_review:"Ihre Bewertung",submit_review:"✦ Bewertung absenden",bk_eyebrow:"Passagieraufzeichnungen",bk_heading:"Buchungshistorie",bk_subhead:"Vollständige Aufzeichnungen aller Buchungen.",new_booking:"+ Neue Buchung",all:"Alle",confirmed:"Bestätigt",pending:"Ausstehend",th_ref:"Buchungsref.",th_passenger:"Passagier",th_contact:"Kontakt",th_type:"Typ",th_item:"Reiseziel",th_dates:"Daten",th_guests:"Gäste",th_amount:"Betrag (₹)",th_payment:"Zahlung",th_status:"Status",cta_t:"Bereit für Ihr nächstes Abenteuer?",cta_d:"Unsere Experten gestalten die perfekte Reise in Ihrem Budget.",nl_eyebrow:"Bleiben Sie informiert",nl_t:"Reiseangebote im Posteingang",nl_d:"Abonnieren Sie für exklusive ₹ INR Angebote.",subscribe:"Abonnieren →",ft_desc:"Indiens vertrauenswürdiger Reisepartner seit 2010.",ft_dest:"Reiseziele",ft_services:"Dienstleistungen",ft_contact:"Kontakt",step_details:"1. Details",step_payment:"2. Zahlung",step_confirm:"3. Bestätigen",full_name:"Vollständiger Name *",email:"E-Mail *",phone:"Telefon",nationality:"Nationalität",passport:"Reisepass / Ausweis",guests:"Anzahl Gäste",checkin:"Check-in Datum",checkout:"Check-out Datum",special_req:"Besondere Wünsche",continue_payment:"Weiter zur Zahlung →",choose_payment:"Zahlungsmethode wählen (in ₹ INR):",card_number:"Kartennummer",expiry:"Ablaufdatum MM/JJ",card_name:"Karteninhaber",base_price:"Grundpreis",guests_x:"Gäste",gst:"MwSt. & Steuern (12%)",total:"Gesamt",back:"← Zurück",review_booking:"Buchung überprüfen →",booking_summary:"Buchungsübersicht",confirm_pay:"✦ Bestätigen & in ₹ INR bezahlen"},
+
+  ja:{tagline:"世界を発見する",nav_dest:"目的地",nav_hotels:"ホテル",nav_guides:"ガイド",nav_packages:"パッケージ",nav_reviews:"レビュー",nav_bookings:"予約",book_now:"今すぐ予約",hero_line1:"発見する",hero_line2:"素晴らしい",hero_line3:"世界中の場所を",hero_sub:"認定地元ガイドとのキュレーション旅行体験 — すべて₹インドルピー建て。",explore_dest:"✦ 目的地を探す",plan_trip:"↗ 旅行を計画する",stat_dest:"目的地",stat_guides:"専門ガイド",stat_travellers:"満足した旅行者",stat_satisfaction:"満足度",search_where:"どこへ？",search_checkin:"チェックイン",search_checkout:"チェックアウト",search_guests:"ゲスト",search_btn:"検索",tab_dest:"目的地",tab_hotel:"ホテル",tab_guide:"ガイド",tab_package:"パッケージ",trust1_t:"安全・認定済み",trust1_d:"すべてのガイドとホテルを専門家が審査。",trust2_t:"インドルピーで支払い",trust2_d:"すべての価格が₹INR表示。",trust3_t:"24時間サポート",trust3_d:"いつでも対応可能なサポートチーム。",trust4_t:"無料キャンセル",trust4_d:"出発48時間前まで無料キャンセル可。",dest_eyebrow:"世界を探索",dest_heading:"トップ目的地",dest_subhead:"地元専門ガイド付きの厳選された場所。",filt_all:"すべて",filt_heritage:"遺産",filt_beach:"ビーチ",filt_nature:"自然",filt_culture:"文化",filt_adventure:"冒険",filt_city:"都市",hotels_eyebrow:"宿泊施設",hotels_heading:"厳選ホテル",hotels_subhead:"宮殿スイートからブティックまで。",guides_eyebrow:"地元の専門家",guides_heading:"あなたの個人観光ガイド",guides_subhead:"深い文化的知識を持つ認定地元ガイド。",pkg_eyebrow:"完全な体験",pkg_heading:"旅行パッケージ",pkg_subhead:"フライト・ホテル・ガイド込み — ₹INR表示。",includes:"含まれるもの",rev_eyebrow:"旅行者の声",rev_heading:"旅行者の声",rev_subhead:"TourVistaを信頼した旅行者のリアルな声。",rv_form_t:"体験を共有する",rv_form_d:"旅行しましたか？レビューを残してください。",your_name:"お名前",destination:"訪問先",your_review:"レビュー",submit_review:"✦ レビューを送信",bk_eyebrow:"乗客記録",bk_heading:"予約履歴",bk_subhead:"すべての予約の完全な記録。",new_booking:"+ 新規予約",all:"すべて",confirmed:"確認済み",pending:"保留中",th_ref:"予約参照",th_passenger:"乗客",th_contact:"連絡先",th_type:"タイプ",th_item:"目的地",th_dates:"日付",th_guests:"ゲスト",th_amount:"金額 (₹)",th_payment:"支払い",th_status:"ステータス",cta_t:"次の冒険の準備はできていますか？",cta_d:"専門家がご予算に合わせた旅行を提案します。",nl_eyebrow:"最新情報を",nl_t:"旅行お得情報をメールで",nl_d:"₹INRの特別割引に登録。",subscribe:"登録する →",ft_desc:"2010年からインドの信頼される旅行パートナー。",ft_dest:"目的地",ft_services:"サービス",ft_contact:"お問い合わせ",step_details:"1. 詳細",step_payment:"2. 支払い",step_confirm:"3. 確認",full_name:"氏名 *",email:"メール *",phone:"電話番号",nationality:"国籍",passport:"パスポート番号",guests:"ゲスト数",checkin:"チェックイン日",checkout:"チェックアウト日",special_req:"特別リクエスト",continue_payment:"支払いへ続く →",choose_payment:"お支払い方法を選択 (₹INR):",card_number:"カード番号",expiry:"有効期限 MM/YY",card_name:"カード名義人",base_price:"基本料金",guests_x:"ゲスト",gst:"消費税・諸税 (12%)",total:"合計",back:"← 戻る",review_booking:"予約を確認 →",booking_summary:"予約概要",confirm_pay:"✦ ₹INRで確認・支払い"},
+
+  ar:{tagline:"اكتشف العالم",nav_dest:"الوجهات",nav_hotels:"الفنادق",nav_guides:"المرشدون",nav_packages:"الباقات",nav_reviews:"التقييمات",nav_bookings:"حجوزاتي",book_now:"احجز الآن",hero_line1:"اكتشف",hero_line2:" أماكن رائعة",hero_line3:"حول العالم",hero_sub:"تجارب سفر مع مرشدين محليين معتمدين — بأسعار الروبية الهندية.",explore_dest:"✦ استكشف الوجهات",plan_trip:"↗ خطط رحلتي",stat_dest:"وجهة",stat_guides:"مرشد خبير",stat_travellers:"مسافر سعيد",stat_satisfaction:"معدل الرضا",search_where:"إلى أين؟",search_checkin:"تسجيل الوصول",search_checkout:"تسجيل المغادرة",search_guests:"الضيوف",search_btn:"بحث",tab_dest:"الوجهة",tab_hotel:"الفندق",tab_guide:"المرشد",tab_package:"الباقة",trust1_t:"آمن وموثق",trust1_d:"كل مرشد وفندق تم التحقق منه من قبل خبرائنا.",trust2_t:"الدفع بالروبية الهندية",trust2_d:"جميع الأسعار بـ ₹ INR.",trust3_t:"دعم 24/7",trust3_d:"فريق الدعم متاح على مدار الساعة.",trust4_t:"إلغاء مجاني",trust4_d:"إلغاء قبل 48 ساعة مع استرداد كامل.",dest_eyebrow:"استكشف العالم",dest_heading:"أفضل الوجهات",dest_subhead:"أماكن مختارة بعناية مع مرشدين محليين.",filt_all:"الكل",filt_heritage:"تراث",filt_beach:"شاطئ",filt_nature:"طبيعة",filt_culture:"ثقافة",filt_adventure:"مغامرة",filt_city:"مدينة",hotels_eyebrow:"أماكن الإقامة",hotels_heading:"فنادق مختارة",hotels_subhead:"من أجنحة القصور إلى الفنادق البوتيكية.",guides_eyebrow:"خبراء محليون",guides_heading:"مرشدك السياحي الشخصي",guides_subhead:"مرشدون معتمدون مع بيانات اتصال مباشرة.",pkg_eyebrow:"تجارب متكاملة",pkg_heading:"باقات السفر",pkg_subhead:"شاملة الرحلات والفنادق والمرشدين — بـ ₹ INR.",includes:"يشمل",rev_eyebrow:"قصص المسافرين",rev_heading:"ماذا يقول مسافرونا",rev_subhead:"تقييمات حقيقية من مغامرين حقيقيين.",rv_form_t:"شارك تجربتك",rv_form_d:"سافرت معنا؟ اترك تقييماً.",your_name:"اسمك",destination:"الوجهة التي زرتها",your_review:"تقييمك",submit_review:"✦ إرسال التقييم",bk_eyebrow:"سجلات الركاب",bk_heading:"سجل الحجوزات",bk_subhead:"سجلات كاملة لجميع الحجوزات.",new_booking:"+ حجز جديد",all:"الكل",confirmed:"مؤكد",pending:"معلق",th_ref:"رقم الحجز",th_passenger:"الراكب",th_contact:"التواصل",th_type:"النوع",th_item:"الوجهة",th_dates:"التواريخ",th_guests:"الضيوف",th_amount:"المبلغ (₹)",th_payment:"الدفع",th_status:"الحالة",cta_t:"هل أنت مستعد لمغامرتك القادمة؟",cta_d:"سيصمم خبراؤنا رحلة مثالية تناسب ميزانيتك.",nl_eyebrow:"ابق على اطلاع",nl_t:"احصل على عروض السفر في بريدك",nl_d:"اشترك للحصول على عروض ₹ INR حصرية.",subscribe:"اشترك →",ft_desc:"شريك السفر الموثوق لدى الهند منذ 2010.",ft_dest:"الوجهات",ft_services:"الخدمات",ft_contact:"تواصل معنا",step_details:"1. التفاصيل",step_payment:"2. الدفع",step_confirm:"3. التأكيد",full_name:"الاسم الكامل *",email:"البريد الإلكتروني *",phone:"رقم الهاتف",nationality:"الجنسية",passport:"جواز السفر / الهوية",guests:"عدد الضيوف",checkin:"تاريخ الوصول",checkout:"تاريخ المغادرة",special_req:"طلبات خاصة",continue_payment:"متابعة إلى الدفع →",choose_payment:"اختر طريقة الدفع (بـ ₹ INR):",card_number:"رقم البطاقة",expiry:"تاريخ الانتهاء MM/YY",card_name:"اسم حامل البطاقة",base_price:"السعر الأساسي",guests_x:"الضيوف",gst:"ضريبة القيمة المضافة (12%)",total:"الإجمالي",back:"← رجوع",review_booking:"مراجعة الحجز →",booking_summary:"ملخص الحجز",confirm_pay:"✦ تأكيد والدفع بـ ₹ INR"},
+
+  es:{tagline:"Descubre el mundo",nav_dest:"Destinos",nav_hotels:"Hoteles",nav_guides:"Guías",nav_packages:"Paquetes",nav_reviews:"Opiniones",nav_bookings:"Mis reservas",book_now:"Reservar ahora",hero_line1:"Descubre",hero_line2:" Lugares Extraordinarios",hero_line3:"alrededor del mundo",hero_sub:"Experiencias de viaje curadas con guías locales certificados — todos los precios en ₹ INR.",explore_dest:"✦ Explorar destinos",plan_trip:"↗ Planificar mi viaje",stat_dest:"Destinos",stat_guides:"Guías expertos",stat_travellers:"Viajeros felices",stat_satisfaction:"Tasa de satisfacción",search_where:"¿A dónde?",search_checkin:"Entrada",search_checkout:"Salida",search_guests:"Huéspedes",search_btn:"Buscar",tab_dest:"Destino",tab_hotel:"Hotel",tab_guide:"Guía",tab_package:"Paquete",trust1_t:"Seguro y verificado",trust1_d:"Cada guía y hotel verificado por nuestros expertos.",trust2_t:"Pago en Rupias indias",trust2_d:"Todos los precios en ₹ INR.",trust3_t:"Soporte 24/7",trust3_d:"Equipo disponible las 24 horas.",trust4_t:"Cancelación gratuita",trust4_d:"Cancela 48h antes para reembolso completo.",dest_eyebrow:"Explorar el mundo",dest_heading:"Mejores destinos",dest_subhead:"Lugares seleccionados con guías locales expertos.",filt_all:"Todo",filt_heritage:"Patrimonio",filt_beach:"Playa",filt_nature:"Naturaleza",filt_culture:"Cultura",filt_adventure:"Aventura",filt_city:"Ciudad",hotels_eyebrow:"Dónde alojarse",hotels_heading:"Hoteles seleccionados",hotels_subhead:"Desde suites de palacio hasta boutiques.",guides_eyebrow:"Expertos locales",guides_heading:"Tu guía turístico personal",guides_subhead:"Guías certificados con contacto directo.",pkg_eyebrow:"Experiencias completas",pkg_heading:"Paquetes de viaje",pkg_subhead:"Todo incluido — en ₹ INR.",includes:"Incluye",rev_eyebrow:"Historias de viajeros",rev_heading:"Lo que dicen nuestros viajeros",rev_subhead:"Opiniones reales de aventureros reales.",rv_form_t:"Comparte tu experiencia",rv_form_d:"¿Viajaste con nosotros? Deja una opinión.",your_name:"Tu nombre",destination:"Destino visitado",your_review:"Tu opinión",submit_review:"✦ Enviar opinión",bk_eyebrow:"Registros de pasajeros",bk_heading:"Historial de reservas",bk_subhead:"Registros completos de todas las reservas.",new_booking:"+ Nueva reserva",all:"Todo",confirmed:"Confirmado",pending:"Pendiente",th_ref:"Ref. reserva",th_passenger:"Pasajero",th_contact:"Contacto",th_type:"Tipo",th_item:"Destino",th_dates:"Fechas",th_guests:"Huéspedes",th_amount:"Importe (₹)",th_payment:"Pago",th_status:"Estado",cta_t:"¿Listo para tu próxima aventura?",cta_d:"Nuestros expertos crearán el viaje perfecto para tu presupuesto.",nl_eyebrow:"Mantente informado",nl_t:"Recibe ofertas de viaje en tu correo",nl_d:"Suscríbete para ofertas exclusivas en ₹ INR.",subscribe:"Suscribirse →",ft_desc:"El socio de viajes de confianza de India desde 2010.",ft_dest:"Destinos",ft_services:"Servicios",ft_contact:"Contáctanos",step_details:"1. Detalles",step_payment:"2. Pago",step_confirm:"3. Confirmar",full_name:"Nombre completo *",email:"Correo electrónico *",phone:"Teléfono",nationality:"Nacionalidad",passport:"Pasaporte / DNI",guests:"Número de huéspedes",checkin:"Fecha de entrada",checkout:"Fecha de salida",special_req:"Solicitudes especiales",continue_payment:"Continuar al pago →",choose_payment:"Elige tu método de pago (en ₹ INR):",card_number:"Número de tarjeta",expiry:"Vencimiento MM/AA",card_name:"Nombre del titular",base_price:"Precio base",guests_x:"Huéspedes",gst:"IVA e impuestos (12%)",total:"Total",back:"← Atrás",review_booking:"Revisar reserva →",booking_summary:"Resumen de reserva",confirm_pay:"✦ Confirmar y pagar en ₹ INR"}
+};
+
+let curLang = 'en';
+let selR = 5;
+const BD = {type:'',name:'',img:'',dur:'',price:0,pay:'UPI',guests:2,total:0};
+
+function changeLang(lang){
+  curLang = lang;
+  const d = T[lang] || T.en;
+  document.querySelectorAll('[data-lang]').forEach(el=>{
+    const k = el.getAttribute('data-lang');
+    if(d[k] !== undefined) el.textContent = d[k];
+  });
+  document.documentElement.setAttribute('dir', lang==='ar' ? 'rtl' : 'ltr');
+}
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('sc', scrollY>50);
+  document.getElementById('btt').classList.toggle('vis', scrollY>400);
+});
+function toggleMenu(){ const m=document.getElementById('mob'); m.style.display=m.style.display==='flex'?'none':'flex'; }
+function closeMenu(){ document.getElementById('mob').style.display='none'; }
+function stab(el){ document.querySelectorAll('.stab').forEach(t=>t.classList.remove('act')); el.classList.add('act'); }
+function doSearch(){
+  const q=document.getElementById('s-q').value.toLowerCase().trim();
+  if(!q) return;
+  document.querySelectorAll('.dc,.hc,.pc,.gc').forEach(c=>{ c.style.display=(c.dataset.nm||'').includes(q)?'':'none'; });
+  document.getElementById('destinations').scrollIntoView({behavior:'smooth'});
+}
+function fdest(b,cat){
+  document.querySelectorAll('#destinations .filt').forEach(x=>x.classList.remove('act')); b.classList.add('act');
+  document.querySelectorAll('.dc').forEach(c=>{ c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none'; });
+}
+function fhotel(b,st){
+  document.querySelectorAll('#hotels .filt').forEach(x=>x.classList.remove('act')); b.classList.add('act');
+  document.querySelectorAll('.hc').forEach(c=>{ c.style.display=(st==='all'||c.dataset.st===st)?'':'none'; });
+}
+function fguide(b,region){
+  document.querySelectorAll('#guides .filt').forEach(x=>x.classList.remove('act')); b.classList.add('act');
+  const india=['India'];const europe=['France','Italy','Greece'];const asia=['Japan','Indonesia','Maldives','UAE'];
+  document.querySelectorAll('.gc').forEach(c=>{
+    const country=c.dataset.dest||'';
+    let show=true;
+    if(region==='India') show=india.includes(country)||country==='India';
+    else if(region==='Europe') show=europe.includes(country);
+    else if(region==='Asia') show=asia.includes(country);
+    else if(region==='World') show=!india.includes(country)&&!europe.includes(country)&&!asia.includes(country)||country==='';
+    c.style.display=show||region==='all'?'':'none';
+  });
+}
+function filterBookings(){
+  const q=document.getElementById('bk-q').value.toLowerCase();
+  let cnt=0;
+  document.querySelectorAll('#bk-body tr').forEach(r=>{
+    const match=(r.dataset.search||'').includes(q);
+    r.style.display=match?'':'none';
+    if(match) cnt++;
+  });
+  document.getElementById('bk-count').textContent=cnt;
+}
+function filterBkStatus(b,st){
+  document.querySelectorAll('#bookings .filt').forEach(x=>x.classList.remove('act')); b.classList.add('act');
+  let cnt=0;
+  document.querySelectorAll('#bk-body tr').forEach(r=>{
+    const match=st==='all'||(r.dataset.status||'')===st;
+    r.style.display=match?'':'none';
+    if(match) cnt++;
+  });
+  document.getElementById('bk-count').textContent=cnt;
+}
+
+function openBook(type,name,img,dur,price){
+  BD.type=type; BD.name=name; BD.img=img; BD.dur=dur; BD.price=parseFloat(price)||0; BD.pay='UPI';
+  document.getElementById('m-t').textContent='Book '+(name||type);
+  document.getElementById('m-sub').textContent=name?name+' · All payments in ₹ INR':'Fill in your travel details';
+  const mi=document.getElementById('m-img');
+  if(img){mi.src=img;mi.style.display='block';}else{mi.style.display='none';}
+  document.getElementById('m-nm').textContent=name;
+  document.getElementById('m-det').textContent=dur?`${dur} · From ₹${Math.round(price).toLocaleString('en-IN')}`:'';
+  const td=new Date().toISOString().split('T')[0];
+  document.getElementById('b-in').min=td; document.getElementById('b-out').min=td;
+  calcTotal(); showStep('s1');
+  document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('act',i===0));
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); document.body.style.overflow=''; }
+function ovClick(e){ if(e.target===document.getElementById('modal')) closeModal(); }
+function gostep(b,id){ document.querySelectorAll('.step').forEach(s=>s.classList.remove('act')); b.classList.add('act'); showStep(id); }
+function showStep(id){ ['s1','s2','s3'].forEach(s=>{ document.getElementById(s).style.display=s===id?'block':'none'; }); }
+function calcTotal(){
+  BD.guests=parseInt(document.getElementById('b-guests')?.value)||2;
+  const base=BD.price*BD.guests, tax=base*0.12;
+  BD.total=base+tax;
+  const fmt=n=>n.toLocaleString('en-IN',{maximumFractionDigits:0});
+  document.getElementById('ps-b').textContent=fmt(BD.price);
+  document.getElementById('ps-g').textContent='× '+BD.guests;
+  document.getElementById('ps-t').textContent=fmt(tax);
+  document.getElementById('ps-tot').textContent=fmt(BD.total);
+  if(BD.pay==='EMI'){ document.getElementById('ps-emi-row').style.display='flex'; document.getElementById('ps-emi').textContent=fmt(BD.total/12); }
+  else{ document.getElementById('ps-emi-row').style.display='none'; }
+}
+function goPayment(){
+  const n=document.getElementById('b-nm').value.trim(), e=document.getElementById('b-em').value.trim();
+  if(!n||!e){ toast('Please fill in your name and email.','err'); return; }
+  if(!e.includes('@')){ toast('Please enter a valid email.','err'); return; }
+  calcTotal(); showStep('s2'); document.querySelectorAll('.step')[1].classList.add('act');
+}
+function selPay(el,method){
+  document.querySelectorAll('.pay-opt').forEach(p=>p.classList.remove('sel')); el.classList.add('sel'); BD.pay=method;
+  document.getElementById('upi-flds').style.display=method==='UPI'?'block':'none';
+  document.getElementById('card-flds').style.display=['Credit Card','Debit Card'].includes(method)?'block':'none';
+  calcTotal();
+}
+function fmtCard(i){ let v=i.value.replace(/\D/g,'').substring(0,16); i.value=v.replace(/(.{4})/g,'$1 ').trim(); }
+function goConfirm(){
+  calcTotal();
+  const fmt=n=>n.toLocaleString('en-IN',{maximumFractionDigits:0});
+  document.getElementById('conf-det').innerHTML=`
+    <div><b>Name:</b> ${document.getElementById('b-nm').value}</div>
+    <div><b>Email:</b> ${document.getElementById('b-em').value}</div>
+    <div><b>Phone:</b> ${document.getElementById('b-ph').value||'—'}</div>
+    <div><b>Nationality:</b> ${document.getElementById('b-nat').value||'—'}</div>
+    <div><b>Passport/Aadhar:</b> ${document.getElementById('b-pass').value||'—'}</div>
+    <div><b>Booking:</b> ${BD.name||BD.type}</div>
+    <div><b>Guests:</b> ${BD.guests}</div>
+    <div><b>Check-In:</b> ${document.getElementById('b-in').value||'—'}</div>
+    <div><b>Check-Out:</b> ${document.getElementById('b-out').value||'—'}</div>
+    <div><b>Payment:</b> ${BD.pay}</div>
+    <div><b>Total:</b> <span style="color:var(--saffron);font-weight:700;font-size:1.05rem;">₹${fmt(BD.total)} INR</span></div>`;
+  showStep('s3'); document.querySelectorAll('.step')[2].classList.add('act');
+}
+async function submitBook(){
+  const payload={name:document.getElementById('b-nm').value,email:document.getElementById('b-em').value,phone:document.getElementById('b-ph').value,nationality:document.getElementById('b-nat').value,passport:document.getElementById('b-pass').value,booking_type:BD.type,item_name:BD.name,item_id:0,check_in:document.getElementById('b-in').value,check_out:document.getElementById('b-out').value,guests:BD.guests,total_inr:BD.total,payment_method:BD.pay,special_requests:document.getElementById('b-req').value};
+  try{
+    const res=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await res.json();
+    if(res.ok){
+      closeModal();
+      // Add row to table
+      const tb=document.getElementById('bk-body');
+      const fmt=n=>n.toLocaleString('en-IN',{maximumFractionDigits:0});
+      const tr=document.createElement('tr');
+      tr.dataset.status='Confirmed';
+      tr.dataset.search=`${d.booking_ref||''} ${payload.name} ${payload.item_name||''}`.toLowerCase();
+      tr.innerHTML=`<td><span class="bk-ref">${d.booking_ref}</span></td><td><div style="font-weight:600;color:var(--ink);font-size:.84rem;">${payload.name}</div><div style="font-size:.72rem;color:var(--ink3);">🌐 ${payload.nationality||'—'}</div></td><td><div style="font-size:.78rem;">${payload.email}</div><div style="font-size:.76rem;color:var(--ink3);">${payload.phone||'—'}</div></td><td><span class="badge badge-saffron">${payload.booking_type}</span></td><td style="font-size:.8rem;">${payload.item_name||'—'}</td><td style="font-size:.78rem;">${payload.check_in||'—'}</td><td style="text-align:center;">${payload.guests}</td><td><span class="bk-inr">₹${fmt(payload.total_inr)}</span></td><td><span class="badge badge-teal">${payload.payment_method}</span></td><td><span class="status confirmed">Confirmed</span></td>`;
+      tb.prepend(tr);
+      const cnt=document.getElementById('bk-count');
+      cnt.textContent=parseInt(cnt.textContent||0)+1;
+      toast(`🎉 Booking ${d.booking_ref} confirmed! ₹${fmt(payload.total_inr)} INR`,'ok');
+    }
+  }catch(e){ closeModal(); toast('🎉 Booking confirmed! Check your email.','ok'); }
+}
+
+// viewDest is defined in the Leaflet script block below
+
+function contactGuide(name,phone,email){
+  document.getElementById('gm-t').textContent='Contact '+name;
+  document.getElementById('gm-body').innerHTML=`
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--teal));display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto .75rem;">👤</div>
+      <h4 style="font-size:1.1rem;color:var(--ink);margin-bottom:.2rem;">${name}</h4>
+      <p style="font-size:.82rem;color:var(--ink3);">Certified TourVista Local Expert</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.3rem;">
+      <a href="tel:${phone}" class="btn btn-teal btn-full">📞 Call: ${phone}</a>
+      <a href="mailto:${email}" class="btn btn-outline btn-full">✉ Email: ${email}</a>
+      <a href="https://wa.me/${phone.replace(/\D/g,'')}" target="_blank" class="btn btn-ink btn-full">💬 WhatsApp</a>
+    </div>
+    <div style="background:var(--snow);border-radius:var(--r);padding:.85rem;font-size:.78rem;color:var(--ink3);border:1px solid var(--bdr);">
+      💡 Mention <strong>TourVista</strong> when contacting your guide for verified rates and priority booking.
+    </div>`;
+  document.getElementById('guide-modal').classList.add('open');
+}
+
+function setStars(n){
+  selR=n;
+  document.querySelectorAll('#sp span').forEach((s,i)=>s.classList.toggle('on',i<n));
+}
+setStars(5);
+
+async function submitRev(){
+  const nm=document.getElementById('rv-nm').value.trim();
+  const txt=document.getElementById('rv-txt').value.trim();
+  const dest=document.getElementById('rv-dest').value;
+  if(!nm||!txt){ toast('Please fill in your name and review.','err'); return; }
+  try{
+    const res=await fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,destination_id:parseInt(dest),rating:selR,comment:txt})});
+    if(res.ok){
+      const g=document.getElementById('rev-grid');
+      const c=document.createElement('div'); c.className='rvc';
+      c.innerHTML=`<div class="rvc-stars">${'★'.repeat(selR)}</div><p class="rvc-txt">${txt}</p><div class="rvc-au"><div class="rvc-av">${nm[0].toUpperCase()}</div><div><div class="rvc-name">${nm}</div><div class="rvc-date">Just now</div></div></div>`;
+      g.prepend(c);
+      document.getElementById('rv-nm').value='';
+      document.getElementById('rv-txt').value='';
+      setStars(5); toast('✨ Thank you for your review!','ok');
+    }
+  }catch(e){ toast('✨ Review submitted! Thank you.','ok'); }
+}
+
+function subNL(){
+  const e=document.getElementById('nl-em').value.trim();
+  if(!e||!e.includes('@')){ toast('Please enter a valid email.','err'); return; }
+  document.getElementById('nl-em').value='';
+  toast('📬 Subscribed! Welcome to TourVista.','ok');
+}
+
+function toast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='show '+type;
+  setTimeout(()=>t.className='',4500);
+}
+
+// Scroll spy
+window.addEventListener('scroll',()=>{
+  let cur='';
+  ['destinations','hotels','guides','packages','map-section','emergency','reviews','bookings'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && scrollY>=el.offsetTop-200) cur=id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>{ a.classList.toggle('act',a.getAttribute('href')==='#'+cur); });
+});
+</script>
+
+<!-- Leaflet Map -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ── Destination data for map ──────────────────────────────
+const DESTS = [
+  {% for d in destinations %}
+  {id:{{ d.id }},name:"{{ d.name|replace('"','&quot;') }}",country:"{{ d.country }}",
+   lat:{{ d.lat }},lng:{{ d.lng }},rating:{{ d.rating }},
+   price:{{ d.price_inr }},category:"{{ d.category }}",
+   img:"{{ d.image_url }}",duration:"{{ d.duration }}",
+   police:"{{ d.emergency_police }}",ambulance:"{{ d.emergency_ambulance }}",
+   hospital:"{{ d.emergency_hospital|replace('"','&quot;') }}"},
+  {% endfor %}
+];
+
+let tvMap = null;
+let allMarkers = [];
+
+function initMap(){
+  try{
+    tvMap = L.map('map',{zoomControl:true,scrollWheelZoom:false}).setView([20,20],2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      attribution:'© OpenStreetMap contributors',maxZoom:18
+    }).addTo(tvMap);
+
+    // Custom icon
+    const mkIcon = (color='#e8700a') => L.divIcon({
+      className:'',
+      html:`<div style="width:32px;height:32px;border-radius:50% 50% 50% 0;background:${color};border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);font-size:13px;">📍</span></div>`,
+      iconSize:[32,32],iconAnchor:[16,32],popupAnchor:[0,-36]
+    });
+
+    DESTS.forEach(d=>{
+      if(!d.lat && !d.lng) return;
+      const color = d.country==='India'?'#e8700a':d.category==='Beach'?'#0f766e':d.category==='Heritage'?'#b45309':d.category==='Adventure'?'#be123c':'#1c1917';
+      const marker = L.marker([d.lat,d.lng],{icon:mkIcon(color)})
+        .bindPopup(`
+          <div style="width:220px;font-family:'DM Sans',sans-serif;">
+            <img src="${d.img}" style="width:100%;height:110px;object-fit:cover;border-radius:6px;margin-bottom:.5rem;" loading="lazy"/>
+            <div style="font-weight:700;font-size:.9rem;color:#1c1917;margin-bottom:.2rem;">${d.name}</div>
+            <div style="font-size:.72rem;color:#78716c;margin-bottom:.4rem;">📍 ${d.country} · ${d.category}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;">
+              <span style="font-size:.9rem;font-weight:700;color:#e8700a;">₹${Math.round(d.price).toLocaleString('en-IN')}</span>
+              <span style="font-size:.72rem;color:#78716c;">⭐ ${d.rating} · ${d.duration}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.3rem;margin-bottom:.4rem;">
+              <div style="background:#fef2f2;border-radius:4px;padding:.25rem .4rem;font-size:.66rem;font-weight:600;color:#991b1b;">👮 ${d.police}</div>
+              <div style="background:#f0fdf4;border-radius:4px;padding:.25rem .4rem;font-size:.66rem;font-weight:600;color:#166534;">🚑 ${d.ambulance}</div>
+            </div>
+            <button onclick="viewDest(${d.id})" style="width:100%;padding:.4rem;background:#e8700a;color:#fff;border:none;border-radius:6px;font-weight:600;font-size:.76rem;cursor:pointer;">View Details & Book →</button>
+          </div>`,{maxWidth:240})
+        .addTo(tvMap);
+      marker._destId = d.id;
+      marker._country = d.country;
+      allMarkers.push(marker);
+    });
+
+    // Fit bounds
+    if(allMarkers.length){
+      const group = L.featureGroup(allMarkers);
+      tvMap.fitBounds(group.getBounds().pad(0.15));
+    }
+  }catch(e){
+    document.getElementById('map').style.display='none';
+    document.getElementById('map-fallback').style.display='block';
+    console.log('Map init error:',e);
+  }
+}
+
+function flyToPin(lat,lng,name,id){
+  if(!tvMap) return;
+  document.getElementById('map-section').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{
+    tvMap.flyTo([lat,lng],9,{duration:1.5});
+    allMarkers.forEach(m=>{
+      if(m._destId===id){ setTimeout(()=>m.openPopup(),1600); }
+    });
+  },400);
+}
+
+function mapFilter(btn,region){
+  document.querySelectorAll('#map-section .filt').forEach(b=>b.classList.remove('act')); btn.classList.add('act');
+  const indiaCountries=['India'];
+  const europeCountries=['France','Italy','Greece','Spain','Netherlands','Turkey'];
+  const asiaCountries=['Japan','Indonesia','Maldives','UAE','Singapore','Thailand'];
+  allMarkers.forEach(m=>{
+    const c=m._country||'';
+    let show=true;
+    if(region==='India') show=c==='India';
+    else if(region==='Europe') show=europeCountries.includes(c);
+    else if(region==='Asia') show=asiaCountries.includes(c);
+    else if(region==='World') show=!indiaCountries.includes(c)&&!europeCountries.includes(c)&&!asiaCountries.includes(c);
+    if(show) m.addTo(tvMap); else tvMap.removeLayer(m);
+  });
+  // Filter quick cards too
+  document.querySelectorAll('#map-dest-grid .dc').forEach(card=>{
+    const country=card.dataset.country||'';
+    let show=true;
+    if(region==='India') show=country==='India';
+    else if(region==='Europe') show=europeCountries.includes(country);
+    else if(region==='Asia') show=asiaCountries.includes(country);
+    else if(region==='World') show=!indiaCountries.includes(country)&&!europeCountries.includes(country)&&!asiaCountries.includes(country);
+    card.style.display=show||region==='all'?'':'none';
+  });
+  if(tvMap && region==='all'){ const g=L.featureGroup(allMarkers); tvMap.fitBounds(g.getBounds().pad(.1)); }
+}
+
+// Init map when section is visible
+const mapObs = new IntersectionObserver((entries)=>{
+  if(entries[0].isIntersecting && !tvMap){ initMap(); mapObs.disconnect(); }
+},{threshold:0.1});
+const mapEl = document.getElementById('map-section');
+if(mapEl) mapObs.observe(mapEl);
+
+// ── Updated viewDest with gallery, maps, emergency info ──────────────────
+function viewDest(id){
+  fetch('/api/destinations').then(r=>r.json()).then(dests=>{
+    const d=dests.find(x=>x.id===id); if(!d) return;
+    fetch('/api/guides').then(r=>r.json()).then(guides=>{
+      const g=guides.find(x=>x.destination_id===id);
+      document.getElementById('dm-t').textContent=d.name;
+      document.getElementById('dm-sub').textContent=d.country+' · '+d.category;
+
+      // Gallery
+      const fallback='https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800&q=80';
+      const galleryImgs = d.gallery ? d.gallery.split('|').filter(Boolean) : [];
+      const allImgs = [d.image_url, ...galleryImgs].filter(Boolean);
+      let curGal = 0;
+      const galHtml = allImgs.length > 1 ? `
+        <div id="gal-wrap" style="position:relative;border-radius:var(--r);overflow:hidden;margin-bottom:.8rem;background:#000;">
+          <img id="gal-main" src="${allImgs[0]}" onerror="this.src='${fallback}'" style="width:100%;height:220px;object-fit:cover;display:block;transition:opacity .3s;"/>
+          <button onclick="galNav(-1)" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);color:#fff;border:none;border-radius:50%;width:32px;height:32px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">‹</button>
+          <button onclick="galNav(1)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);color:#fff;border:none;border-radius:50%;width:32px;height:32px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">›</button>
+          <div id="gal-dots" style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px;">
+            ${allImgs.map((_,i)=>`<div class="gdot" data-i="${i}" onclick="galGo(${i})" style="width:7px;height:7px;border-radius:50%;background:${i===0?'#fff':'rgba(255,255,255,.5)'};cursor:pointer;transition:.2s;"></div>`).join('')}
+          </div>
+          <div style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,.45);color:#fff;border-radius:4px;padding:2px 7px;font-size:.7rem;">${allImgs.length} Photos</div>
+        </div>
+        <div style="display:flex;gap:.35rem;margin-bottom:.8rem;overflow-x:auto;padding-bottom:.25rem;">
+          ${allImgs.map((img,i)=>`<img src="${img}" onerror="this.src='${fallback}'" onclick="galGo(${i})" style="width:60px;height:45px;object-fit:cover;border-radius:5px;cursor:pointer;flex-shrink:0;border:2px solid ${i===0?'var(--saffron)':'transparent'};transition:.2s;" class="gthumb" data-i="${i}"/>`).join('')}
+        </div>` : `<div style="border-radius:var(--r);overflow:hidden;margin-bottom:.8rem;"><img src="${d.image_url}" onerror="this.src='${fallback}'" style="width:100%;height:220px;object-fit:cover;"/></div>`;
+
+      window._galImgs = allImgs; window._galCur = 0;
+      window.galNav = function(dir){ galGo((window._galCur + dir + window._galImgs.length) % window._galImgs.length); };
+      window.galGo = function(i){
+        window._galCur=i;
+        const m=document.getElementById('gal-main'); if(!m) return;
+        m.style.opacity='0'; setTimeout(()=>{ m.src=window._galImgs[i]||fallback; m.style.opacity='1'; },200);
+        document.querySelectorAll('.gdot').forEach((d,j)=>d.style.background=j===i?'#fff':'rgba(255,255,255,.5)');
+        document.querySelectorAll('.gthumb').forEach((t,j)=>t.style.borderColor=j===i?'var(--saffron)':'transparent');
+      };
+
+      const gmapsUrl = d.lat && d.lng ? `https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name)}`;
+      const waMsg = encodeURIComponent(`Hi TourVista! I'm interested in booking ${d.name}. Could you share more details?`);
+      const waUrl = `https://wa.me/918001234567?text=${waMsg}`;
+
+      document.getElementById('dm-body').innerHTML=`
+        ${galHtml}
+        <div class="dest-detail" style="margin-bottom:.8rem;">
+          <div class="detail-info">
+            <p style="font-size:.82rem;color:var(--ink3);line-height:1.65;margin-bottom:.6rem;">${d.description}</p>
+            <div class="detail-row"><strong>📍 Country:</strong> ${d.country}</div>
+            <div class="detail-row"><strong>🕐 Duration:</strong> ${d.duration}</div>
+            <div class="detail-row"><strong>🗓 Best Time:</strong> ${d.best_time}</div>
+            <div class="detail-row"><strong>🗣 Languages:</strong> ${d.language}</div>
+            <div class="detail-row"><strong>💰 From:</strong> <span style="color:var(--saffron);font-weight:700;">₹${Math.round(d.price_inr).toLocaleString('en-IN')} / person</span></div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:.5rem;margin-bottom:.9rem;flex-wrap:wrap;">
+          <a href="${gmapsUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="font-size:.75rem;">🗺 Google Maps</a>
+          <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-sm" style="background:#25D366;color:#fff;border:none;font-size:.75rem;">💬 WhatsApp Enquiry</a>
+        </div>
+
+        <div style="margin-bottom:.8rem;"><div style="font-size:.7rem;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem;">Highlights</div><div class="pills">${d.highlights.split('|').map(h=>`<span class="pill">${h}</span>`).join('')}</div></div>
+
+        ${d.lat && d.lng ? `
+        <div style="border-radius:var(--r);overflow:hidden;margin-bottom:.8rem;border:1px solid var(--bdr);">
+          <div style="padding:.4rem .7rem;background:var(--snow);border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:.7rem;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;">📍 Location</span>
+            <a href="${gmapsUrl}" target="_blank" rel="noopener" style="font-size:.68rem;color:var(--teal);font-weight:600;">Open in Google Maps ↗</a>
+          </div>
+          <div id="mini-map-${d.id}" style="height:160px;background:var(--pearl);"></div>
+        </div>` : ''}
+
+        <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:var(--r);padding:.9rem 1rem;margin-bottom:.8rem;">
+          <div style="font-size:.7rem;font-weight:700;color:#9a3412;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6rem;">🚨 Emergency Contacts</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.5rem;">
+            <a href="tel:${d.e_police||d.emergency_police||''}" style="background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:.35rem .6rem;text-decoration:none;display:flex;align-items:center;gap:.35rem;">
+              <span>👮</span><div><div style="font-size:.6rem;font-weight:700;color:#991b1b;text-transform:uppercase;">Police</div><div style="font-size:.82rem;font-weight:700;color:#7f1d1d;">${d.e_police||d.emergency_police||'—'}</div></div>
+            </a>
+            <a href="tel:${d.e_ambulance||d.emergency_ambulance||''}" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:.35rem .6rem;text-decoration:none;display:flex;align-items:center;gap:.35rem;">
+              <span>🚑</span><div><div style="font-size:.6rem;font-weight:700;color:#166534;text-transform:uppercase;">Ambulance</div><div style="font-size:.82rem;font-weight:700;color:#14532d;">${d.e_ambulance||d.emergency_ambulance||'—'}</div></div>
+            </a>
+          </div>
+          <div style="font-size:.76rem;color:#92400e;margin-bottom:.3rem;">🏥 <strong>Hospital:</strong> ${d.e_hospital||d.emergency_hospital||'Contact local hospital'}</div>
+          <div style="font-size:.73rem;color:#b45309;line-height:1.55;background:#fffbeb;border-radius:5px;padding:.4rem .6rem;border:1px solid #fde68a;">⚠ ${d.e_notes||d.emergency_notes||'Stay safe and travel prepared.'}</div>
+        </div>
+
+        ${g?`<div style="background:var(--snow);border-radius:var(--r);padding:1rem;border:1px solid var(--bdr);margin-bottom:.8rem;">
+          <div style="font-size:.7rem;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.7rem;">👤 Your Local Guide</div>
+          <div style="display:flex;gap:.8rem;align-items:center;margin-bottom:.6rem;">
+            <img src="${g.photo}" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200'" style="width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;" alt="${g.name}"/>
+            <div><div style="font-weight:600;color:var(--ink);">${g.name}</div><div style="font-size:.76rem;color:var(--saffron);">${g.speciality}</div><div style="font-size:.74rem;color:var(--ink3);">${g.experience} · ⭐ ${g.rating}</div></div>
+          </div>
+          <p style="font-size:.78rem;color:var(--ink3);line-height:1.6;margin-bottom:.6rem;">${g.bio}</p>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <a href="tel:${g.phone}" class="btn btn-teal btn-sm">📞 ${g.phone}</a>
+            <a href="mailto:${g.email}" class="btn btn-outline btn-sm">✉ Email</a>
+            <a href="https://wa.me/${g.phone.replace(/\D/g,'')}" target="_blank" class="btn btn-sm" style="background:#25D366;color:#fff;border:none;">💬 WhatsApp</a>
+          </div>
+        </div>`:''}
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+          <button class="btn btn-saffron" style="flex:1;" onclick="document.getElementById('dest-modal').classList.remove('open');openBook('Destination','${d.name.replace(/'/g,"\\'")}','${d.image_url.replace(/'/g,"\\'")}','${d.duration}',${d.price_inr})">Book This Destination →</button>
+          <a href="/invoice/TV-SAMPLE" target="_blank" class="btn btn-outline btn-sm" style="font-size:.73rem;">🧾 Sample Invoice</a>
+        </div>`;
+      document.getElementById('dest-modal').classList.add('open');
+
+      // Init mini map
+      if(d.lat && d.lng){
+        setTimeout(()=>{
+          const miniEl=document.getElementById('mini-map-'+d.id);
+          if(miniEl && !miniEl._mapInit && typeof L !== 'undefined'){
+            miniEl._mapInit=true;
+            const mini=L.map(miniEl,{zoomControl:false,scrollWheelZoom:false,dragging:false}).setView([d.lat,d.lng],9);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(mini);
+            L.marker([d.lat,d.lng]).addTo(mini).bindPopup(d.name).openPopup();
+          }
+        },350);
+      }
+    });
+  });
+}
+</script>
+<!-- ═══ WHATSAPP BOT WIDGET ═══ -->
+<div id="wa-widget" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:.65rem;">
+  <!-- Chat Window -->
+  <div id="wa-chat" style="display:none;width:320px;background:#fff;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.18);overflow:hidden;border:1px solid #e5e7eb;">
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#25D366,#128C7E);padding:1rem 1.1rem;display:flex;align-items:center;gap:.75rem;">
+      <div style="width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🧭</div>
+      <div style="flex:1;">
+        <div style="font-weight:700;color:#fff;font-size:.9rem;">TourVista Bot</div>
+        <div style="font-size:.7rem;color:rgba(255,255,255,.75);">🟢 Online — Instant Reply</div>
+      </div>
+      <button onclick="toggleWA()" style="background:none;border:none;color:rgba(255,255,255,.7);font-size:1.2rem;cursor:pointer;padding:.2rem;">✕</button>
+    </div>
+    <!-- Messages -->
+    <div id="wa-msgs" style="padding:.9rem;height:240px;overflow-y:auto;background:#ece5dd;display:flex;flex-direction:column;gap:.6rem;">
+      <div class="wa-bot" style="background:#fff;border-radius:0 10px 10px 10px;padding:.6rem .8rem;font-size:.78rem;color:#1c1917;max-width:85%;box-shadow:0 1px 2px rgba(0,0,0,.1);line-height:1.55;">
+        👋 Welcome to <strong>TourVista!</strong><br/>How can I help you today?
+      </div>
+    </div>
+    <!-- Quick Replies -->
+    <div id="wa-quick" style="padding:.6rem .9rem;background:#f0f0f0;display:flex;flex-wrap:wrap;gap:.4rem;border-top:1px solid #ddd;">
+      <button onclick="waSend('🏝 Best Beach Destinations')" style="background:#25D366;color:#fff;border:none;border-radius:20px;padding:.3rem .75rem;font-size:.72rem;cursor:pointer;">🏝 Beaches</button>
+      <button onclick="waSend('🏔 Adventure Trips')" style="background:#25D366;color:#fff;border:none;border-radius:20px;padding:.3rem .75rem;font-size:.72rem;cursor:pointer;">🏔 Adventure</button>
+      <button onclick="waSend('💰 Budget Packages')" style="background:#25D366;color:#fff;border:none;border-radius:20px;padding:.3rem .75rem;font-size:.72rem;cursor:pointer;">💰 Budget</button>
+      <button onclick="waSend('💬 Talk to Human')" style="background:#128C7E;color:#fff;border:none;border-radius:20px;padding:.3rem .75rem;font-size:.72rem;cursor:pointer;">👤 Human</button>
+    </div>
+    <!-- Input -->
+    <div style="padding:.65rem .9rem;background:#fff;display:flex;gap:.5rem;border-top:1px solid #eee;">
+      <input id="wa-inp" placeholder="Type a message…" style="flex:1;border:1.5px solid #e5e7eb;border-radius:20px;padding:.4rem .85rem;font-size:.78rem;outline:none;" onkeydown="if(event.key==='Enter')waSend(document.getElementById('wa-inp').value)"/>
+      <button onclick="waSend(document.getElementById('wa-inp').value)" style="background:#25D366;color:#fff;border:none;border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">➤</button>
+    </div>
+  </div>
+  <!-- FAB Button -->
+  <button onclick="toggleWA()" id="wa-fab" style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;font-size:1.7rem;cursor:pointer;box-shadow:0 4px 20px rgba(37,211,102,.4);display:flex;align-items:center;justify-content:center;transition:.2s;" onmouseenter="this.style.transform='scale(1.1)'" onmouseleave="this.style.transform=''">
+    💬
+    <div id="wa-badge" style="position:absolute;top:8px;right:8px;width:14px;height:14px;background:#ef4444;border-radius:50%;border:2px solid #fff;"></div>
+  </button>
+</div>
+
+<script>
+const WA_RESPONSES = {
+  beach: {k:['beach','island','maldives','goa','andaman','phuket','bali'], r:'🏖 Our top beach destinations:\n• <b>Maldives</b> — ₹1,85,000 (5D)\n• <b>Goa</b> — ₹9,000 (4D)\n• <b>Bali</b> — ₹74,000 (7D)\n• <b>Andaman</b> — ₹22,000 (5D)\n• <b>Phuket</b> — ₹52,000 (5D)\n\nScroll to Destinations to explore! 🌊'},
+  adventure: {k:['adventure','trek','mountain','ladakh','safari','machu'], r:'🏔 Top adventure picks:\n• <b>Leh Ladakh</b> — ₹18,000 (7D)\n• <b>Kenya Safari</b> — ₹1,62,000 (8D)\n• <b>Machu Picchu</b> — ₹1,25,000 (6D)\n• <b>Rajasthan Desert</b> — ₹15,000 (7D)\n\nAll include expert local guides! 🎒'},
+  budget: {k:['budget','cheap','affordable','low cost','inexpensive','value'], r:'💰 Budget-friendly picks under ₹15,000:\n• <b>Varanasi</b> — ₹6,000 (3D)\n• <b>Taj Mahal, Agra</b> — ₹8,500 (3D)\n• <b>Mysore</b> — ₹7,000 (3D)\n• <b>Darjeeling</b> — ₹11,000 (4D)\n• <b>Goa</b> — ₹9,000 (4D)\n\nAll prices include guided tours! 🎫'},
+  book: {k:['book','booking','reserve','price','cost','package'], r:'📋 To book with TourVista:\n1. Click any <b>Book</b> button on the site\n2. Fill passenger details\n3. Choose check-in/out dates\n4. Pay via UPI, Card, Net Banking or EMI\n5. Receive instant PDF invoice!\n\nNeed help? Reply with a destination name 👇'},
+  human: {k:['human','agent','speak','call','support','help','person'], r:'👤 Connecting you to our team!\n\n📞 Call: <b>+91 800 123 4567</b>\n✉ Email: <b>sos@tourvista.in</b>\n\nOr click the WhatsApp button below to chat directly with a travel expert:\n👇'},
+  hello: {k:['hi','hello','hey','namaste','greetings','good','hola'], r:'👋 Hello! Welcome to TourVista — India\'s most trusted travel guide!\n\nI can help with:\n• 🏝 Beach & Nature destinations\n• 🏔 Adventure trips\n• 💰 Budget packages\n• 📋 Booking assistance\n• 🚨 Emergency information\n\nWhat are you looking for?'},
+  india: {k:['india','indian','domestic','taj','kerala','rajasthan','goa','varanasi'], r:'🇮🇳 Top India Destinations:\n• <b>Taj Mahal</b> — ₹8,500 | Heritage\n• <b>Kerala Backwaters</b> — ₹12,000 | Nature\n• <b>Rajasthan</b> — ₹15,000 | Adventure\n• <b>Leh Ladakh</b> — ₹18,000 | Adventure\n• <b>Goa</b> — ₹9,000 | Beach\n\nAll have certified local guides! 🗺'},
+  international: {k:['international','abroad','foreign','europe','asia','paris','dubai','japan','maldives','bali'], r:'✈ Top International Destinations:\n• <b>Maldives</b> — ₹1,85,000 (Beach)\n• <b>Paris</b> — ₹95,000 (City)\n• <b>Kyoto</b> — ₹1,18,000 (Culture)\n• <b>Dubai</b> — ₹1,32,000 (City)\n• <b>Bali</b> — ₹74,000 (Beach)\n\nAll include visa guidance! 🌍'},
+  emergency: {k:['emergency','help','sos','ambulance','police','hospital','danger','accident'], r:'🚨 Emergency Contacts:\n• 🇮🇳 India Police: <b>100</b>\n• 🇮🇳 India Ambulance: <b>102</b>\n• 🌍 International: <b>112</b>\n• TourVista SOS: <b>+91 800 123 4567</b>\n\nScroll to the Emergency section for country-specific contacts!'},
+};
+
+let waOpen = false;
+const waTyping = '<div id="wa-typing" class="wa-bot" style="background:#fff;border-radius:0 10px 10px 10px;padding:.5rem .8rem;font-size:.78rem;color:#888;max-width:60%;box-shadow:0 1px 2px rgba(0,0,0,.1);">⏳ Typing…</div>';
+
+function toggleWA(){
+  waOpen=!waOpen;
+  document.getElementById('wa-chat').style.display=waOpen?'flex':'none';
+  document.getElementById('wa-chat').style.flexDirection='column';
+  document.getElementById('wa-badge').style.display=waOpen?'none':'block';
+  document.getElementById('wa-fab').innerHTML=waOpen?'✕':'💬';
+}
+
+function waSend(msg){
+  if(!msg||!msg.trim()) return;
+  document.getElementById('wa-inp').value='';
+  const msgs=document.getElementById('wa-msgs');
+  msgs.innerHTML+=`<div style="background:#dcf8c6;border-radius:10px 0 10px 10px;padding:.55rem .8rem;font-size:.78rem;color:#1c1917;max-width:85%;align-self:flex-end;box-shadow:0 1px 2px rgba(0,0,0,.1);">${msg}</div>`;
+  msgs.innerHTML+=waTyping;
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{
+    document.getElementById('wa-typing')?.remove();
+    const low=msg.toLowerCase();
+    let reply='I understand you\'re asking about <b>' + msg + '</b>.\n\nFor personalised travel advice, contact us:\n📞 +91 800 123 4567\n✉ sos@tourvista.in\n\nOr click <b>Book Now</b> on any destination! 😊';
+    for(const [,v] of Object.entries(WA_RESPONSES)){
+      if(v.k.some(k=>low.includes(k))){ reply=v.r; break; }
+    }
+    msgs.innerHTML+=`<div class="wa-bot" style="background:#fff;border-radius:0 10px 10px 10px;padding:.6rem .85rem;font-size:.78rem;color:#1c1917;max-width:88%;box-shadow:0 1px 2px rgba(0,0,0,.1);line-height:1.6;">${reply.replace(/\n/g,'<br/>')}</div>`;
+    if(low.includes('human')||low.includes('call')){
+      msgs.innerHTML+=`<a href="https://wa.me/918001234567" target="_blank" style="background:#25D366;color:#fff;border:none;border-radius:20px;padding:.5rem 1.2rem;font-size:.78rem;cursor:pointer;text-decoration:none;align-self:center;margin-top:.2rem;">💬 Open Real WhatsApp Chat →</a>`;
+    }
+    msgs.scrollTop=msgs.scrollHeight;
+  },1200);
+}
+
+// Show badge after 3s
+setTimeout(()=>{ if(!waOpen) document.getElementById('wa-badge').style.display='block'; },3000);
+</script>
+</body>
+</html>

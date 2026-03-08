@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>TourVista Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --saffron:#e8700a;--teal:#0f766e;--ink:#1c1917;--ink2:#44403c;--ink3:#78716c;
+      --snow:#fafaf8;--pearl:#f5f5f4;--bdr:#e7e5e4;--ruby:#be123c;--gold:#b45309;
+      --r:10px;--r2:16px;--s1:0 1px 3px rgba(0,0,0,.08);--s2:0 4px 12px rgba(0,0,0,.10);
+      --s3:0 8px 32px rgba(0,0,0,.13);--tr:all .2s ease;
+    }
+    body{font-family:'DM Sans',sans-serif;background:#f1f0ef;color:var(--ink);min-height:100vh;}
+
+    /* SIDEBAR */
+    .sidebar{position:fixed;top:0;left:0;width:230px;height:100vh;background:var(--ink);display:flex;flex-direction:column;z-index:100;overflow-y:auto;}
+    .sb-logo{padding:1.3rem 1.4rem;border-bottom:1px solid rgba(255,255,255,.1);}
+    .sb-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#e8700a;}
+    .sb-logo-sub{font-size:.68rem;color:rgba(255,255,255,.4);margin-top:.1rem;}
+    .sb-nav{padding:.7rem 0;flex:1;}
+    .sb-sec{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);padding:.5rem 1.4rem .25rem;}
+    .sb-a{display:flex;align-items:center;gap:.7rem;padding:.65rem 1.4rem;color:rgba(255,255,255,.65);text-decoration:none;font-size:.83rem;transition:var(--tr);cursor:pointer;border-left:3px solid transparent;}
+    .sb-a:hover,.sb-a.act{background:rgba(255,255,255,.08);color:#fff;border-left-color:var(--saffron);}
+    .sb-icon{width:18px;text-align:center;font-size:.95rem;}
+    .sb-foot{padding:1rem 1.4rem;border-top:1px solid rgba(255,255,255,.1);}
+    .sb-user{font-size:.75rem;color:rgba(255,255,255,.5);margin-bottom:.5rem;}
+    .sb-user strong{color:rgba(255,255,255,.8);}
+    .logout-btn{display:block;text-align:center;background:rgba(190,18,60,.25);color:#fca5a5;border:1px solid rgba(190,18,60,.3);border-radius:7px;padding:.4rem;font-size:.74rem;font-weight:600;text-decoration:none;transition:var(--tr);}
+    .logout-btn:hover{background:rgba(190,18,60,.4);}
+
+    /* MAIN */
+    .main{margin-left:230px;padding:1.8rem;}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.6rem;}
+    .topbar h1{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--ink);}
+    .topbar-right{display:flex;gap:.6rem;align-items:center;}
+
+    /* STAT CARDS */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-bottom:2rem;}
+    .stat-card{background:#fff;border-radius:var(--r2);padding:1.3rem 1.5rem;box-shadow:var(--s1);border:1px solid var(--bdr);position:relative;overflow:hidden;}
+    .stat-icon{font-size:1.6rem;margin-bottom:.5rem;}
+    .stat-val{font-size:1.8rem;font-weight:700;color:var(--ink);font-family:'Cormorant Garamond',serif;}
+    .stat-lbl{font-size:.75rem;color:var(--ink3);margin-top:.15rem;}
+    .stat-bar{position:absolute;bottom:0;left:0;height:3px;width:100%;}
+
+    /* TABS */
+    .tabs{display:flex;gap:.3rem;margin-bottom:1.4rem;background:#fff;border-radius:10px;padding:.35rem;box-shadow:var(--s1);border:1px solid var(--bdr);flex-wrap:wrap;}
+    .tab{padding:.45rem 1rem;border-radius:7px;font-size:.8rem;font-weight:600;cursor:pointer;transition:var(--tr);color:var(--ink3);border:none;background:none;font-family:'DM Sans',sans-serif;}
+    .tab.act{background:var(--saffron);color:#fff;box-shadow:0 2px 6px rgba(232,112,10,.3);}
+
+    /* TABLE */
+    .tbl-wrap{background:#fff;border-radius:var(--r2);box-shadow:var(--s1);border:1px solid var(--bdr);overflow:hidden;}
+    .tbl-head{padding:1rem 1.3rem;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+    .tbl-head h3{font-size:.95rem;font-weight:700;color:var(--ink);}
+    .search-inp{border:1.5px solid var(--bdr);border-radius:8px;padding:.45rem .9rem;font-size:.8rem;outline:none;font-family:'DM Sans',sans-serif;color:var(--ink);min-width:220px;}
+    .search-inp:focus{border-color:var(--saffron);}
+    table{width:100%;border-collapse:collapse;}
+    th{background:var(--snow);padding:.6rem .9rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);text-align:left;border-bottom:1px solid var(--bdr);white-space:nowrap;}
+    td{padding:.65rem .9rem;font-size:.8rem;color:var(--ink2);border-bottom:1px solid var(--bdr);}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--snow);}
+    .badge{display:inline-block;padding:.2rem .55rem;border-radius:4px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+    .badge-saffron{background:#fff7ed;color:var(--saffron);border:1px solid #fed7aa;}
+    .badge-teal{background:#f0fdfa;color:var(--teal);border:1px solid #99f6e4;}
+    .badge-gold{background:#fffbeb;color:var(--gold);border:1px solid #fde68a;}
+    .badge-ruby{background:#fff1f2;color:var(--ruby);border:1px solid #fecdd3;}
+    .status-confirmed{color:#166534;background:#dcfce7;border:1px solid #bbf7d0;padding:.2rem .55rem;border-radius:4px;font-size:.68rem;font-weight:700;text-transform:uppercase;}
+    .status-cancelled{color:#991b1b;background:#fee2e2;border:1px solid #fecaca;padding:.2rem .55rem;border-radius:4px;font-size:.68rem;font-weight:700;text-transform:uppercase;}
+    .status-pending{color:#92400e;background:#fffbeb;border:1px solid #fde68a;padding:.2rem .55rem;border-radius:4px;font-size:.68rem;font-weight:700;text-transform:uppercase;}
+    .bk-ref{font-family:monospace;font-size:.78rem;background:var(--snow);border:1px solid var(--bdr);border-radius:4px;padding:.1rem .35rem;color:var(--saffron);font-weight:700;}
+    .amt{font-weight:700;color:var(--ink);font-size:.85rem;}
+    .act-btn{padding:.25rem .55rem;border-radius:5px;font-size:.68rem;font-weight:600;cursor:pointer;border:1px solid;font-family:'DM Sans',sans-serif;transition:var(--tr);}
+    .act-confirm{background:#dcfce7;color:#166534;border-color:#bbf7d0;}
+    .act-confirm:hover{background:#bbf7d0;}
+    .act-cancel{background:#fee2e2;color:#991b1b;border-color:#fecaca;}
+    .act-cancel:hover{background:#fecaca;}
+    .act-del{background:#f1f0ef;color:var(--ink3);border-color:var(--bdr);}
+    .act-del:hover{background:#fecaca;color:#991b1b;border-color:#fecaca;}
+    .act-inv{background:var(--snow);color:var(--saffron);border-color:var(--bdr);}
+    .act-inv:hover{background:#fff7ed;border-color:#fed7aa;}
+
+    /* PANEL */
+    .panel{display:none;}
+    .panel.act{display:block;}
+
+    /* EMAIL LOG */
+    .email-row{background:#fff;border-radius:var(--r);padding:.9rem 1.1rem;border:1px solid var(--bdr);margin-bottom:.6rem;}
+    .email-row:hover{box-shadow:var(--s2);}
+    .email-ref{font-family:monospace;font-size:.75rem;color:var(--saffron);font-weight:700;background:var(--snow);border:1px solid var(--bdr);border-radius:4px;padding:.1rem .3rem;}
+    .email-to{font-size:.8rem;color:var(--ink);font-weight:600;margin:.25rem 0 .2rem;}
+    .email-sub{font-size:.76rem;color:var(--ink2);margin-bottom:.3rem;}
+    .email-date{font-size:.68rem;color:var(--ink3);}
+    .email-body{background:var(--snow);border-radius:7px;padding:.6rem .8rem;font-size:.72rem;color:var(--ink3);line-height:1.6;margin-top:.5rem;font-family:monospace;white-space:pre-wrap;display:none;max-height:200px;overflow-y:auto;border:1px solid var(--bdr);}
+    .toggle-body{font-size:.68rem;color:var(--teal);cursor:pointer;font-weight:600;background:none;border:none;font-family:'DM Sans',sans-serif;padding:0;}
+
+    /* DEST GRID */
+    .dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;}
+    .dest-adm{background:#fff;border-radius:var(--r);border:1px solid var(--bdr);overflow:hidden;box-shadow:var(--s1);}
+    .dest-adm img{width:100%;height:130px;object-fit:cover;}
+    .dest-adm-body{padding:.75rem .9rem;}
+    .dest-adm-name{font-weight:700;color:var(--ink);font-size:.88rem;margin-bottom:.2rem;}
+    .dest-adm-meta{font-size:.72rem;color:var(--ink3);}
+
+    /* GUIDE GRID */
+    .guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;}
+    .guide-adm{background:#fff;border-radius:var(--r);border:1px solid var(--bdr);padding:.9rem;display:flex;gap:.8rem;align-items:flex-start;box-shadow:var(--s1);}
+    .guide-adm img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+    .guide-adm-name{font-weight:700;color:var(--ink);font-size:.85rem;}
+    .guide-adm-spec{font-size:.72rem;color:var(--saffron);}
+    .guide-adm-meta{font-size:.7rem;color:var(--ink3);}
+
+    /* BUTTONS */
+    .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:var(--tr);text-decoration:none;}
+    .btn-saffron{background:var(--saffron);color:#fff;}
+    .btn-saffron:hover{opacity:.9;}
+    .btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--bdr);}
+    .btn-outline:hover{border-color:var(--saffron);color:var(--saffron);}
+    .btn-ruby{background:var(--ruby);color:#fff;}
+
+    /* REVENUE CHART */
+    .rev-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem;}
+    .rev-bar-wrap{flex:1;background:var(--pearl);border-radius:4px;height:8px;overflow:hidden;}
+    .rev-bar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--saffron),var(--gold));}
+    .rev-name{font-size:.77rem;color:var(--ink2);width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .rev-amt{font-size:.77rem;font-weight:700;color:var(--ink);width:90px;text-align:right;}
+
+    /* TOAST */
+    #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);background:#1c1917;color:#fff;padding:.65rem 1.3rem;border-radius:30px;font-size:.82rem;font-weight:500;z-index:9999;transition:all .35s ease;opacity:0;}
+    #toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+    #toast.ok{background:#166534;}
+    #toast.err{background:#991b1b;}
+
+    @media(max-width:900px){
+      .sidebar{width:60px;}
+      .sb-logo-name,.sb-logo-sub,.sb-a span,.sb-sec,.sb-foot .sb-user{display:none;}
+      .main{margin-left:60px;padding:1rem;}
+      .stats{grid-template-columns:repeat(2,1fr);}
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div style="font-size:1.5rem;margin-bottom:.3rem;">🧭</div>
+    <div class="sb-logo-name">TourVista</div>
+    <div class="sb-logo-sub">Admin Panel</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-sec">Dashboard</div>
+    <a class="sb-a act" onclick="showPanel('bookings',this)"><span class="sb-icon">📋</span><span>Bookings</span></a>
+    <a class="sb-a" onclick="showPanel('destinations',this)"><span class="sb-icon">🌍</span><span>Destinations</span></a>
+    <a class="sb-a" onclick="showPanel('guides',this)"><span class="sb-icon">👤</span><span>Guides</span></a>
+    <a class="sb-a" onclick="showPanel('reviews',this)"><span class="sb-icon">⭐</span><span>Reviews</span></a>
+    <a class="sb-a" onclick="showPanel('emails',this)"><span class="sb-icon">📧</span><span>Email Log</span></a>
+    <div class="sb-sec">Quick Links</div>
+    <a class="sb-a" href="/" target="_blank"><span class="sb-icon">🔗</span><span>View Site</span></a>
+  </nav>
+  <div class="sb-foot">
+    <div class="sb-user">Signed in as<br/><strong>{{ admin_name }}</strong></div>
+    <a href="/admin/logout" class="logout-btn">🚪 Logout</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <h1>Admin Dashboard</h1>
+    <div class="topbar-right">
+      <span style="font-size:.78rem;color:var(--ink3);">👤 {{ admin_name }}</span>
+      <a href="/" target="_blank" class="btn btn-outline" style="font-size:.76rem;padding:.4rem .8rem;">🔗 View Site</a>
+      <a href="/admin/logout" class="btn btn-ruby" style="font-size:.76rem;padding:.4rem .8rem;">🚪 Logout</a>
+    </div>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-val">{{ stats.bookings }}</div>
+      <div class="stat-lbl">Total Bookings</div>
+      <div class="stat-bar" style="background:linear-gradient(90deg,#e8700a,#b45309);"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💰</div>
+      <div class="stat-val">₹{{ '{:,.0f}'.format(stats.revenue/100000) }}L</div>
+      <div class="stat-lbl">Total Revenue</div>
+      <div class="stat-bar" style="background:linear-gradient(90deg,#0f766e,#0d9488);"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-val">{{ stats.confirmed }}</div>
+      <div class="stat-lbl">Confirmed Bookings</div>
+      <div class="stat-bar" style="background:linear-gradient(90deg,#166534,#15803d);"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🌍</div>
+      <div class="stat-val">{{ stats.dests }}</div>
+      <div class="stat-lbl">Destinations</div>
+      <div class="stat-bar" style="background:linear-gradient(90deg,#7c3aed,#6d28d9);"></div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab act" onclick="showPanel('bookings',this)">📋 Bookings ({{ bookings|length }})</button>
+    <button class="tab" onclick="showPanel('destinations',this)">🌍 Destinations ({{ destinations|length }})</button>
+    <button class="tab" onclick="showPanel('guides',this)">👤 Guides ({{ guides|length }})</button>
+    <button class="tab" onclick="showPanel('reviews',this)">⭐ Reviews ({{ reviews|length }})</button>
+    <button class="tab" onclick="showPanel('emails',this)">📧 Email Log ({{ emails|length }})</button>
+    <button class="tab" onclick="showPanel('revenue',this)">📊 Revenue</button>
+  </div>
+
+  <!-- BOOKINGS PANEL -->
+  <div id="panel-bookings" class="panel act">
+    <div class="tbl-wrap">
+      <div class="tbl-head">
+        <h3>📋 All Bookings</h3>
+        <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;">
+          <input type="text" id="bk-search" class="search-inp" placeholder="Search ref, name, email…" oninput="filterBookings()"/>
+          <select id="bk-status-f" class="search-inp" style="min-width:120px;" onchange="filterBookings()">
+            <option value="">All Status</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Booking Ref</th>
+              <th>Passenger</th>
+              <th>Contact</th>
+              <th>Type</th>
+              <th>Destination / Item</th>
+              <th>Dates</th>
+              <th style="text-align:center;">Guests</th>
+              <th>Amount (₹)</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adm-bk-body">
+            {% for b in bookings %}
+            <tr id="bk-row-{{ b.id }}" data-status="{{ b.status }}" data-search="{{ b.booking_ref|lower }} {{ b.passenger_name|lower }} {{ b.item_name|lower }} {{ b.email|lower }}">
+              <td><span class="bk-ref">{{ b.booking_ref }}</span></td>
+              <td>
+                <div style="font-weight:600;color:var(--ink);font-size:.83rem;">{{ b.passenger_name }}</div>
+                {% if b.nationality %}<div style="font-size:.7rem;color:var(--ink3);">🌐 {{ b.nationality }}</div>{% endif %}
+                {% if b.passport %}<div style="font-size:.68rem;color:var(--ink3);font-family:monospace;">{{ b.passport }}</div>{% endif %}
+              </td>
+              <td>
+                <div style="font-size:.77rem;">{{ b.email }}</div>
+                {% if b.phone %}<div style="font-size:.74rem;color:var(--ink3);">{{ b.phone }}</div>{% endif %}
+              </td>
+              <td><span class="badge badge-{% if b.booking_type=='Hotel' %}teal{% elif b.booking_type=='Package' %}gold{% else %}saffron{% endif %}">{{ b.booking_type }}</span></td>
+              <td style="max-width:150px;font-size:.8rem;">{{ b.item_name }}</td>
+              <td style="font-size:.77rem;white-space:nowrap;">
+                {% if b.check_in %}{{ b.check_in }}<br><span style="color:var(--ink3);">→ {{ b.check_out or '—' }}</span>{% else %}—{% endif %}
+              </td>
+              <td style="text-align:center;">{{ b.guests }}</td>
+              <td><span class="amt">₹{{ '{:,.0f}'.format(b.total_inr) }}</span></td>
+              <td><span class="badge badge-teal">{{ b.payment_method or '—' }}</span></td>
+              <td id="bk-status-{{ b.id }}">
+                <span class="status-{{ b.status|lower }}">{{ b.status }}</span>
+              </td>
+              <td style="white-space:nowrap;">
+                <div style="display:flex;gap:.3rem;flex-wrap:wrap;">
+                  <button class="act-btn act-confirm" onclick="setStatus({{ b.id }},'Confirmed')">✅</button>
+                  <button class="act-btn act-cancel" onclick="setStatus({{ b.id }},'Cancelled')">✕</button>
+                  <a href="/invoice/{{ b.booking_ref }}" target="_blank" class="act-btn act-inv" title="Download PDF Invoice">🧾</a>
+                  <button class="act-btn act-del" onclick="delBooking({{ b.id }})" title="Delete">🗑</button>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESTINATIONS PANEL -->
+  <div id="panel-destinations" class="panel">
+    <div class="tbl-wrap" style="padding:1.2rem;">
+      <div class="tbl-head" style="border:none;padding:0 0 1rem 0;">
+        <h3>🌍 All Destinations ({{ destinations|length }})</h3>
+      </div>
+      <div class="dest-grid">
+        {% for d in destinations %}
+        <div class="dest-adm">
+          <img src="{{ d.image_url }}" alt="{{ d.name }}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800&q=80'"/>
+          <div class="dest-adm-body">
+            <div class="dest-adm-name">{{ d.name }}</div>
+            <div class="dest-adm-meta">📍 {{ d.country }} · {{ d.category }}</div>
+            <div class="dest-adm-meta">⭐ {{ d.rating }} · ₹{{ '{:,.0f}'.format(d.price_inr) }} · {{ d.duration }}</div>
+            {% if d.gallery %}
+            <div style="margin-top:.4rem;font-size:.68rem;color:var(--teal);">🖼 {{ d.gallery.split('|')|length }} gallery photos</div>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDES PANEL -->
+  <div id="panel-guides" class="panel">
+    <div class="tbl-wrap" style="padding:1.2rem;">
+      <div class="tbl-head" style="border:none;padding:0 0 1rem 0;">
+        <h3>👤 All Guides ({{ guides|length }})</h3>
+      </div>
+      <div class="guide-grid">
+        {% for g in guides %}
+        <div class="guide-adm">
+          <img src="{{ g.photo }}" alt="{{ g.name }}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200'"/>
+          <div>
+            <div class="guide-adm-name">{{ g.name }}</div>
+            <div class="guide-adm-spec">{{ g.speciality }}</div>
+            <div class="guide-adm-meta">{{ g.experience }} · ⭐ {{ g.rating }}</div>
+            <div class="guide-adm-meta" style="margin-top:.25rem;">{{ g.phone }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEWS PANEL -->
+  <div id="panel-reviews" class="panel">
+    <div class="tbl-wrap">
+      <div class="tbl-head">
+        <h3>⭐ Customer Reviews ({{ reviews|length }})</h3>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Reviewer</th>
+            <th>Destination</th>
+            <th>Rating</th>
+            <th>Comment</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reviews %}
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:.5rem;">
+                <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--teal));color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;">{{ r.avatar_letter }}</div>
+                <div style="font-weight:600;font-size:.82rem;color:var(--ink);">{{ r.name }}</div>
+              </div>
+            </td>
+            {% for d in destinations %}{% if d.id == r.destination_id %}
+            <td><span class="badge badge-saffron">{{ d.name }}</span></td>
+            {% endif %}{% endfor %}
+            <td><span style="color:#f59e0b;font-size:.9rem;">{% for i in range(r.rating) %}★{% endfor %}</span></td>
+            <td style="font-size:.78rem;max-width:280px;color:var(--ink2);">{{ r.comment }}</td>
+            <td style="font-size:.76rem;color:var(--ink3);">{{ r.date }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- EMAIL LOG PANEL -->
+  <div id="panel-emails" class="panel">
+    <div class="tbl-wrap" style="padding:1.2rem;">
+      <div class="tbl-head" style="border:none;padding:0 0 1rem 0;">
+        <h3>📧 Email Confirmation Log ({{ emails|length }} sent)</h3>
+        <p style="font-size:.76rem;color:var(--ink3);margin-top:.25rem;">All booking confirmation emails are logged here. In production, integrate with SendGrid or Mailgun for live delivery.</p>
+      </div>
+      {% if emails %}
+      {% for e in emails %}
+      <div class="email-row">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
+          <div>
+            <span class="email-ref">{{ e.booking_ref }}</span>
+            <div class="email-to">📧 To: {{ e.to_email }}</div>
+            <div class="email-sub">{{ e.subject }}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="email-date">{{ e.sent_at }}</div>
+            <span class="badge badge-teal" style="margin-top:.25rem;">✅ Sent</span>
+          </div>
+        </div>
+        <button class="toggle-body" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';this.textContent=this.textContent.includes('▼')?'▶ Show email body':'▼ Hide email body';">▶ Show email body</button>
+        <div class="email-body">{{ e.body }}</div>
+      </div>
+      {% endfor %}
+      {% else %}
+      <div style="text-align:center;padding:3rem;color:var(--ink3);">
+        <div style="font-size:2.5rem;margin-bottom:.8rem;">📭</div>
+        <p>No emails sent yet. Make a booking to generate a confirmation email!</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- REVENUE PANEL -->
+  <div id="panel-revenue" class="panel">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;">
+      <!-- Revenue by Booking -->
+      <div class="tbl-wrap" style="padding:1.3rem;">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1.2rem;">💰 Revenue by Booking</h3>
+        {% set max_rev = bookings|map(attribute='total_inr')|max if bookings else 1 %}
+        {% for b in bookings|sort(attribute='total_inr',reverse=True)|list %}{% if loop.index <= 10 %}
+        <div class="rev-row">
+          <div class="rev-name">{{ b.item_name or '—' }}</div>
+          <div class="rev-bar-wrap"><div class="rev-bar" style="width:{{ (b.total_inr / max_rev * 100)|int }}%;"></div></div>
+          <div class="rev-amt">₹{{ '{:,.0f}'.format(b.total_inr) }}</div>
+        </div>
+        {% endif %}{% endfor %}
+      </div>
+      <!-- Summary Stats -->
+      <div class="tbl-wrap" style="padding:1.3rem;">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:1.2rem;">📊 Summary Statistics</h3>
+        <div style="display:flex;flex-direction:column;gap:.8rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.7rem;background:var(--snow);border-radius:8px;border:1px solid var(--bdr);">
+            <span style="font-size:.8rem;color:var(--ink2);">Total Bookings</span>
+            <span style="font-weight:700;font-size:.9rem;color:var(--ink);">{{ stats.bookings }}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.7rem;background:var(--snow);border-radius:8px;border:1px solid var(--bdr);">
+            <span style="font-size:.8rem;color:var(--ink2);">Total Revenue</span>
+            <span style="font-weight:700;font-size:.9rem;color:var(--saffron);">₹{{ '{:,.0f}'.format(stats.revenue) }}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.7rem;background:var(--snow);border-radius:8px;border:1px solid var(--bdr);">
+            <span style="font-size:.8rem;color:var(--ink2);">Avg. Booking Value</span>
+            <span style="font-weight:700;font-size:.9rem;color:var(--ink);">₹{{ '{:,.0f}'.format(stats.revenue / stats.bookings) if stats.bookings else '—' }}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.7rem;background:var(--snow);border-radius:8px;border:1px solid var(--bdr);">
+            <span style="font-size:.8rem;color:var(--ink2);">Confirmed</span>
+            <span style="font-weight:700;font-size:.9rem;color:#166534;">{{ stats.confirmed }}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.7rem;background:var(--snow);border-radius:8px;border:1px solid var(--bdr);">
+            <span style="font-size:.8rem;color:var(--ink2);">Destinations</span>
+            <span style="font-weight:700;font-size:.9rem;color:var(--ink);">{{ stats.dests }}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:.7rem;background:var(--snow);border-radius:8px;border:1px solid var(--bdr);">
+            <span style="font-size:.8rem;color:var(--ink2);">Email Log Records</span>
+            <span style="font-weight:700;font-size:.9rem;color:var(--teal);">{{ emails|length }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+function showPanel(name, el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('act'));
+  document.getElementById('panel-'+name).classList.add('act');
+  document.querySelectorAll('.tab,.sb-a').forEach(b=>b.classList.remove('act'));
+  if(el) el.classList.add('act');
+}
+
+function filterBookings(){
+  const q=(document.getElementById('bk-search').value||'').toLowerCase();
+  const sf=document.getElementById('bk-status-f').value;
+  document.querySelectorAll('#adm-bk-body tr').forEach(tr=>{
+    const search=tr.dataset.search||'';
+    const status=tr.dataset.status||'';
+    const matchSearch=!q||search.includes(q);
+    const matchStatus=!sf||status===sf;
+    tr.style.display=matchSearch&&matchStatus?'':'none';
+  });
+}
+
+async function setStatus(bid, status){
+  try{
+    const res=await fetch(`/admin/booking/${bid}/status`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});
+    if(res.ok){
+      const el=document.getElementById('bk-status-'+bid);
+      if(el) el.innerHTML=`<span class="status-${status.toLowerCase()}">${status}</span>`;
+      const row=document.getElementById('bk-row-'+bid);
+      if(row) row.dataset.status=status;
+      toast('✅ Status updated to '+status,'ok');
+    }
+  }catch(e){ toast('Update failed','err'); }
+}
+
+async function delBooking(bid){
+  if(!confirm('Delete this booking permanently?')) return;
+  try{
+    const res=await fetch(`/admin/booking/${bid}/delete`,{method:'POST'});
+    if(res.ok){
+      const row=document.getElementById('bk-row-'+bid);
+      if(row) row.remove();
+      toast('🗑 Booking deleted','ok');
+    }
+  }catch(e){ toast('Delete failed','err'); }
+}
+
+function toast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='show '+(type||'');
+  setTimeout(()=>t.className='',3500);
+}
+</script>
+</body>
+</html>

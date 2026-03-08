@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+tourvista.db
+.env
+.DS_Store
+Thumbs.db
